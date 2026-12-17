@@ -1,15 +1,46 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import path from 'path'
+import type { EmailAdapter } from 'payload'
 import { buildConfig } from 'payload'
+import path from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
-import { Users } from './collections/Users'
+import { Ajustes } from './globals/Ajustes'
+import { Inicio } from './globals/Inicio'
+import { Categorias } from './collections/Categorias'
 import { Media } from './collections/Media'
+import { Menu } from './collections/Menu'
+import { Paginas } from './collections/Paginas'
+import { Pedidos } from './collections/Pedidos'
+import { Productos } from './collections/Productos'
+import { RegistrosProfesionales } from './collections/RegistrosProfesionales'
+import { Users } from './collections/Users'
+import { createTransport, emailFrom } from './lib/email'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || ''
+
+const smtpAdapter: EmailAdapter = async ({ payload }) => {
+  const transport = createTransport()
+  return {
+    name: 'smtp',
+    sendEmail: async (message) => {
+      const info = await transport.sendMail({
+        from: emailFrom(payload.config.serverURL),
+        to: message.to,
+        cc: message.cc,
+        bcc: message.bcc,
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+      })
+      return info
+    },
+  }
+}
 
 export default buildConfig({
   admin: {
@@ -17,8 +48,13 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: " - Lilian's Artesanía",
+    },
+    dateFormat: 'dd/MM/yyyy HH:mm',
   },
-  collections: [Users, Media],
+  collections: [Menu, Paginas, Media, Categorias, Productos, Pedidos, RegistrosProfesionales, Users],
+  globals: [Inicio, Ajustes],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -28,7 +64,16 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    push: process.env.DB_PUSH === 'true',
+    migrationDir: path.resolve(dirname, 'migrations'),
   }),
   sharp,
   plugins: [],
+  serverURL,
+  cors: [serverURL].filter(Boolean),
+  csrf: [serverURL].filter(Boolean),
+  email: smtpAdapter,
+  i18n: {
+    fallbackLanguage: 'es',
+  },
 })

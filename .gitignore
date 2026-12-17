@@ -48,3 +48,16 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# postgres embebido de desarrollo
+/.pgdata/
+
+# extracción: volúmenes intermedios
+/scripts/extract/out/raw/
+/scripts/extract/out/shots/
+/scripts/extract/out/shop/
+/scripts/extract/out/pages.json
+/scripts/extract/out/image-report.json
+/scripts/extract/out/about-gallery.json
+/scripts/extract/out/assets/fonts/*-source.css
+/scripts/extract/out/assets/img/

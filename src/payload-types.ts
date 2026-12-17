@@ -67,8 +67,14 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    menu: Menu;
+    paginas: Pagina;
     media: Media;
+    categorias: Categoria;
+    productos: Producto;
+    pedidos: Pedido;
+    'registros-profesionales': RegistrosProfesionale;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,19 +82,31 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    menu: MenuSelect<false> | MenuSelect<true>;
+    paginas: PaginasSelect<false> | PaginasSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    categorias: CategoriasSelect<false> | CategoriasSelect<true>;
+    productos: ProductosSelect<false> | ProductosSelect<true>;
+    pedidos: PedidosSelect<false> | PedidosSelect<true>;
+    'registros-profesionales': RegistrosProfesionalesSelect<false> | RegistrosProfesionalesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    inicio: Inicio;
+    ajustes: Ajuste;
+  };
+  globalsSelect: {
+    inicio: InicioSelect<false> | InicioSelect<true>;
+    ajustes: AjustesSelect<false> | AjustesSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,11 +136,430 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Construye el menú de la cabecera y del pie. Asigna un "Elemento padre" para crear submenús (hasta 2 niveles).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu".
+ */
+export interface Menu {
+  id: number;
+  etiqueta: string;
+  /**
+   * "Lista de categorías" genera un submenú con las categorías publicadas de la tienda.
+   */
+  tipo: 'pagina' | 'categoria' | 'categorias' | 'url';
+  pagina?: (number | null) | Pagina;
+  categoria?: (number | null) | Categoria;
+  url?: string | null;
+  /**
+   * Déjalo vacío para mostrarlo en el nivel superior.
+   */
+  padre?: (number | null) | Menu;
+  /**
+   * Menor número, aparece antes.
+   */
+  orden?: number | null;
+  visible?: boolean | null;
+  nuevaPestana?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "paginas".
+ */
+export interface Pagina {
+  id: number;
+  titulo: string;
+  /**
+   * Ruta completa sin la barra inicial, por ejemplo "sobre-nosotros" o "profesionales/promocion-profesionales". Se genera automáticamente si se deja vacío.
+   */
+  slug?: string | null;
+  bloques?:
+    | (
+        | {
+            image?: (number | null) | Media;
+            texto: string;
+            entradilla?: string | null;
+            /**
+             * Se pinta con el color de fondo de la página.
+             */
+            curvaInferior?: boolean | null;
+            estilo: 'centrado' | 'tarjeta' | 'banda';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            texto: string;
+            nivel: 'h1' | 'h2' | 'h3';
+            fuente?: ('sans' | 'serif') | null;
+            ancla?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'titulo';
+          }
+        | {
+            contenido?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'texto';
+          }
+        | {
+            image: number | Media;
+            alt?: string | null;
+            titulo?: string | null;
+            contenido?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            fondo?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'dosColumnas';
+          }
+        | {
+            imagenes: {
+              image: number | Media;
+              pie?: string | null;
+              alt?: string | null;
+              id?: string | null;
+            }[];
+            porVista?: ('2' | '3' | '4') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'galeria';
+          }
+        | {
+            image: number | Media;
+            alt?: string | null;
+            enlace?: string | null;
+            nuevaPestana?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imagen';
+          }
+        | {
+            tipo: 'profesionales' | 'promocion';
+            tituloLateral?: string | null;
+            textoLateral?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            /**
+             * Si se deja vacío se usa el texto por defecto.
+             */
+            textoLegal?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formulario';
+          }
+      )[]
+    | null;
+  publicada?: boolean | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  /**
+   * Opcional. Se muestra como pie de foto en galerías.
+   */
+  titulo?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    slider?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    gallery?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categorias".
+ */
+export interface Categoria {
+  id: number;
+  nombre: string;
+  /**
+   * Parte de la URL (/productos/<slug>-c<id>). Se genera automáticamente si se deja vacío. Debe ser único entre las categorías principales.
+   */
+  slug?: string | null;
+  /**
+   * Identificador heredado de la tienda anterior. Permite conservar las URLs originales del tipo …-c178815017.
+   */
+  idExterno?: number | null;
+  descripcion?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Déjala vacía para que sea una categoría principal (aparece en el submenú "Productos").
+   */
+  padre?: (number | null) | Categoria;
+  imagen?: (number | null) | Media;
+  /**
+   * Menor número, aparece antes.
+   */
+  orden?: number | null;
+  publicada?: boolean | null;
+  /**
+   * Se incluye automáticamente en el submenú "Productos".
+   */
+  mostrarEnMenu?: boolean | null;
+  /**
+   * Si se activa, la categoría lista automáticamente todos los productos con precio de oferta, además de los suyos propios.
+   */
+  esOfertas?: boolean | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "productos".
+ */
+export interface Producto {
+  id: number;
+  nombre: string;
+  /**
+   * Parte de la URL (/productos/<slug>-p<id>). Se genera automáticamente si se deja vacío.
+   */
+  slug?: string | null;
+  /**
+   * Identificador heredado de la tienda anterior. Permite conservar las URLs originales del tipo …-p737420212.
+   */
+  idExterno?: number | null;
+  sku?: string | null;
+  descripcion?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  categorias?: (number | Categoria)[] | null;
+  /**
+   * Se usa en la ficha, las listas y el menú de ofertas.
+   */
+  imagenPrincipal?: (number | null) | Media;
+  galeria?:
+    | {
+        image?: (number | null) | Media;
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  precio: number;
+  /**
+   * Si se informa, el producto se muestra rebajado y aparece automáticamente en la categoría "OFERTAS".
+   */
+  precioOferta?: number | null;
+  /**
+   * Si se activa, no se puede comprar más que el stock disponible.
+   */
+  controlStock?: boolean | null;
+  stock?: number | null;
+  /**
+   * Ejemplo: "Medidas" con valores "250x180 cm" y "300x180 cm (+80 €)".
+   */
+  opciones?:
+    | {
+        nombre: string;
+        /**
+         * Cada valor puede llevar un suplemento o descuento sobre el precio base.
+         */
+        valores: {
+          nombre: string;
+          /**
+           * Cantidad que se suma al precio base. Puede ser negativa.
+           */
+          modificador?: number | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  publicado?: boolean | null;
+  destacado?: boolean | null;
+  orden?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Solicitudes de pedido realizadas desde la tienda.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pedidos".
+ */
+export interface Pedido {
+  id: number;
+  numero?: string | null;
+  nombre: string;
+  email: string;
+  telefono?: string | null;
+  direccion?: {
+    calle?: string | null;
+    codigoPostal?: string | null;
+    poblacion?: string | null;
+    provincia?: string | null;
+    pais?: string | null;
+  };
+  comentarios?: string | null;
+  articulos: {
+    producto?: (number | null) | Producto;
+    nombre: string;
+    detalle?: string | null;
+    cantidad: number;
+    precio: number;
+    id?: string | null;
+  }[];
+  total: number;
+  estado: 'nuevo' | 'contactado' | 'completado' | 'cancelado';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Envíos del formulario de registro para profesionales.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "registros-profesionales".
+ */
+export interface RegistrosProfesionale {
+  id: number;
+  nombreNegocio: string;
+  cifNif: string;
+  sector: string;
+  personaContacto: string;
+  telefono: string;
+  email: string;
+  direccion?: string | null;
+  codigoPostal?: string | null;
+  poblacion?: string | null;
+  provincia?: string | null;
+  pais?: string | null;
+  consentimiento: boolean;
+  origen: 'profesionales' | 'promocion';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,29 +582,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +602,44 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'menu';
+        value: number | Menu;
+      } | null)
+    | ({
+        relationTo: 'paginas';
+        value: number | Pagina;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'categorias';
+        value: number | Categoria;
+      } | null)
+    | ({
+        relationTo: 'productos';
+        value: number | Producto;
+      } | null)
+    | ({
+        relationTo: 'pedidos';
+        value: number | Pedido;
+      } | null)
+    | ({
+        relationTo: 'registros-profesionales';
+        value: number | RegistrosProfesionale;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +649,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,11 +672,311 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu_select".
+ */
+export interface MenuSelect<T extends boolean = true> {
+  etiqueta?: T;
+  tipo?: T;
+  pagina?: T;
+  categoria?: T;
+  url?: T;
+  padre?: T;
+  orden?: T;
+  visible?: T;
+  nuevaPestana?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "paginas_select".
+ */
+export interface PaginasSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  bloques?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              image?: T;
+              texto?: T;
+              entradilla?: T;
+              curvaInferior?: T;
+              estilo?: T;
+              id?: T;
+              blockName?: T;
+            };
+        titulo?:
+          | T
+          | {
+              texto?: T;
+              nivel?: T;
+              fuente?: T;
+              ancla?: T;
+              id?: T;
+              blockName?: T;
+            };
+        texto?:
+          | T
+          | {
+              contenido?: T;
+              id?: T;
+              blockName?: T;
+            };
+        dosColumnas?:
+          | T
+          | {
+              image?: T;
+              alt?: T;
+              titulo?: T;
+              contenido?: T;
+              fondo?: T;
+              id?: T;
+              blockName?: T;
+            };
+        galeria?:
+          | T
+          | {
+              imagenes?:
+                | T
+                | {
+                    image?: T;
+                    pie?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              porVista?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imagen?:
+          | T
+          | {
+              image?: T;
+              alt?: T;
+              enlace?: T;
+              nuevaPestana?: T;
+              id?: T;
+              blockName?: T;
+            };
+        formulario?:
+          | T
+          | {
+              tipo?: T;
+              tituloLateral?: T;
+              textoLateral?: T;
+              textoLegal?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  publicada?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  titulo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumb?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        slider?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        gallery?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        large?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categorias_select".
+ */
+export interface CategoriasSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  idExterno?: T;
+  descripcion?: T;
+  padre?: T;
+  imagen?: T;
+  orden?: T;
+  publicada?: T;
+  mostrarEnMenu?: T;
+  esOfertas?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "productos_select".
+ */
+export interface ProductosSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  idExterno?: T;
+  sku?: T;
+  descripcion?: T;
+  categorias?: T;
+  imagenPrincipal?: T;
+  galeria?:
+    | T
+    | {
+        image?: T;
+        alt?: T;
+        id?: T;
+      };
+  precio?: T;
+  precioOferta?: T;
+  controlStock?: T;
+  stock?: T;
+  opciones?:
+    | T
+    | {
+        nombre?: T;
+        valores?:
+          | T
+          | {
+              nombre?: T;
+              modificador?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  publicado?: T;
+  destacado?: T;
+  orden?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pedidos_select".
+ */
+export interface PedidosSelect<T extends boolean = true> {
+  numero?: T;
+  nombre?: T;
+  email?: T;
+  telefono?: T;
+  direccion?:
+    | T
+    | {
+        calle?: T;
+        codigoPostal?: T;
+        poblacion?: T;
+        provincia?: T;
+        pais?: T;
+      };
+  comentarios?: T;
+  articulos?:
+    | T
+    | {
+        producto?: T;
+        nombre?: T;
+        detalle?: T;
+        cantidad?: T;
+        precio?: T;
+        id?: T;
+      };
+  total?: T;
+  estado?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "registros-profesionales_select".
+ */
+export interface RegistrosProfesionalesSelect<T extends boolean = true> {
+  nombreNegocio?: T;
+  cifNif?: T;
+  sector?: T;
+  personaContacto?: T;
+  telefono?: T;
+  email?: T;
+  direccion?: T;
+  codigoPostal?: T;
+  poblacion?: T;
+  provincia?: T;
+  pais?: T;
+  consentimiento?: T;
+  origen?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -258,24 +1000,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +1040,177 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inicio".
+ */
+export interface Inicio {
+  id: number;
+  /**
+   * Encabezado principal bajo la galería.
+   */
+  titular?: string | null;
+  /**
+   * Slider principal de la portada. Se muestran en el orden indicado.
+   */
+  galeria?:
+    | {
+        image: number | Media;
+        alt?: string | null;
+        enlace?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  tarjetas?:
+    | {
+        image: number | Media;
+        titulo: string;
+        enlace: string;
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ajustes".
+ */
+export interface Ajuste {
+  id: number;
+  nombreSitio: string;
+  logotipo?: (number | null) | Media;
+  descripcionSeo?: string | null;
+  email?: string | null;
+  whatsapp?: string | null;
+  direccion?: {
+    calle?: string | null;
+    codigoPostal?: string | null;
+    poblacion?: string | null;
+    provincia?: string | null;
+    pais?: string | null;
+  };
+  horario?: string | null;
+  latitud?: number | null;
+  longitud?: number | null;
+  /**
+   * Destino de los avisos de registros y pedidos.
+   */
+  emailPedidos?: string | null;
+  pieTexto1?: string | null;
+  pieTexto2?: string | null;
+  /**
+   * Solo si hay una URL de cuenta configurada.
+   */
+  mostrarCuenta?: boolean | null;
+  urlCuenta?: string | null;
+  mostrarBuscador?: boolean | null;
+  tituloTienda?: string | null;
+  imagenTienda?: (number | null) | Media;
+  textoBienvenida?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  mostrarBannerCookies?: boolean | null;
+  /**
+   * Si se deja vacío se usa el texto por defecto.
+   */
+  textoBannerCookies?: string | null;
+  servicios?:
+    | {
+        identificador: string;
+        nombre: string;
+        descripcion?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inicio_select".
+ */
+export interface InicioSelect<T extends boolean = true> {
+  titular?: T;
+  galeria?:
+    | T
+    | {
+        image?: T;
+        alt?: T;
+        enlace?: T;
+        id?: T;
+      };
+  tarjetas?:
+    | T
+    | {
+        image?: T;
+        titulo?: T;
+        enlace?: T;
+        alt?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ajustes_select".
+ */
+export interface AjustesSelect<T extends boolean = true> {
+  nombreSitio?: T;
+  logotipo?: T;
+  descripcionSeo?: T;
+  email?: T;
+  whatsapp?: T;
+  direccion?:
+    | T
+    | {
+        calle?: T;
+        codigoPostal?: T;
+        poblacion?: T;
+        provincia?: T;
+        pais?: T;
+      };
+  horario?: T;
+  latitud?: T;
+  longitud?: T;
+  emailPedidos?: T;
+  pieTexto1?: T;
+  pieTexto2?: T;
+  mostrarCuenta?: T;
+  urlCuenta?: T;
+  mostrarBuscador?: T;
+  tituloTienda?: T;
+  imagenTienda?: T;
+  textoBienvenida?: T;
+  mostrarBannerCookies?: T;
+  textoBannerCookies?: T;
+  servicios?:
+    | T
+    | {
+        identificador?: T;
+        nombre?: T;
+        descripcion?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

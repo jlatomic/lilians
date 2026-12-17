@@ -1,0 +1,248 @@
+[
+  {
+    "group": "brand",
+    "label": "logo",
+    "file": "img/logo.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/a28ff949-02ec-4a36-931b-c5a86e6c4d38/image-911x402.png"
+  },
+  {
+    "group": "slider",
+    "label": "slider-1",
+    "file": "img/slider-01.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/5df41725-dd7a-4b4c-9662-33a5b70dad3e/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-2",
+    "file": "img/slider-02.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/1a190e95-dd8e-4428-a07e-417b9c7aa2f2/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-3",
+    "file": "img/slider-03.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/a7a23aae-2460-4548-a2ea-4552c952d136/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-4",
+    "file": "img/slider-04.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/c8815555-7fd7-42f1-8a91-e1dd3779d340/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-5",
+    "file": "img/slider-05.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/763d6122-8032-4f0f-8bf4-fbc0ac63b978/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-6",
+    "file": "img/slider-06.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/6e89c35a-6a5f-429b-b296-578ce9670a32/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-7",
+    "file": "img/slider-07.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/02d9091c-5622-4ea7-a9e3-ff4c0ffdfdaa/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-8",
+    "file": "img/slider-08.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/7daadd50-200f-4dc2-b1fb-bd92ffbafbf1/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-9",
+    "file": "img/slider-09.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/16e26ae3-4706-41d8-862f-eb7526dfaae9/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-10",
+    "file": "img/slider-10.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/4eadf27e-5bb2-41c4-b429-96ce491d3744/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-11",
+    "file": "img/slider-11.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/42484598-1f44-4c7f-b5d6-ea5de8d8fdb6/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-12",
+    "file": "img/slider-12.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/f5e625c7-c74a-4eb9-9d1b-7efefd8c0166/image.jpg"
+  },
+  {
+    "group": "slider",
+    "label": "slider-13",
+    "file": "img/slider-13.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/7126df88-dffa-4af3-a0c3-fb480743f908/image.png"
+  },
+  {
+    "group": "card",
+    "label": "Velos",
+    "file": "img/card-1-velos.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/1a190e95-dd8e-4428-a07e-417b9c7aa2f2/l121,t0,w499,h374/image.jpg"
+  },
+  {
+    "group": "card",
+    "label": "Mantillas",
+    "file": "img/card-2-mantillas.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/a7a23aae-2460-4548-a2ea-4552c952d136/l0,t281,w800,h600/image-768x576.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-1",
+    "file": "img/about-01.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/ccdf031e-e248-4846-aeab-b034a8880f7c/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-2",
+    "file": "img/about-02.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/918d95ca-ba39-4883-aad1-d42609b1594e/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-3",
+    "file": "img/about-03.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/e54af201-169f-40c6-8a22-742c026a2164/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-4",
+    "file": "img/about-04.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/2ff9fbde-c8f8-4c1d-82a0-6582e75c4e2a/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-5",
+    "file": "img/about-05.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/975090a2-0ddb-44b6-be3a-52dcceaf7db9/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-6",
+    "file": "img/about-06.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/36c24b32-08d8-45db-8345-200caab4ef69/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-7",
+    "file": "img/about-07.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/59ffd2a4-dfd3-4041-bd67-63d4b0357a43/image.jpg"
+  },
+  {
+    "group": "about",
+    "label": "about-8",
+    "file": "img/about-08.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/763d6122-8032-4f0f-8bf4-fbc0ac63b978/image.jpg"
+  },
+  {
+    "group": "promo",
+    "label": "Velo H2MO",
+    "file": "img/promo-velo-h2mo.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/f9493cb5-01b5-4918-ba2e-7eee56f63109/l0,t0,w653,h871/image.jpg"
+  },
+  {
+    "group": "promo",
+    "label": "Velo H2MO (original)",
+    "file": "img/promo-velo-h2mo-original.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/f9493cb5-01b5-4918-ba2e-7eee56f63109/image.jpg"
+  },
+  {
+    "group": "fondo",
+    "label": "fondo-seccion-about.png",
+    "file": "img/fondo-seccion-about.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/cbbcd3c2-f12d-4f55-8e41-cad9e46413d8/image.png"
+  },
+  {
+    "group": "fondo",
+    "label": "hero-profesionales.jpg",
+    "file": "img/hero-profesionales.jpg",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/43797b0f-0855-470d-bff0-2c212ceeeb7d/image.jpg"
+  },
+  {
+    "group": "fondo",
+    "label": "hero-tienda.png",
+    "file": "img/hero-tienda.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/a/77b7d2a5-7814-4150-b579-890588a28151/image.png"
+  },
+  {
+    "group": "favicon",
+    "label": "apple-touch-icon.png",
+    "file": "favicon/apple-touch-icon.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/fc453716-b196-41f6-9089-ef33f7a2bbb2/w180,h180,rtfit,bgdde1e5,el1,ex1,fpng/image.png?v=1744393607655"
+  },
+  {
+    "group": "favicon",
+    "label": "icon-192.png",
+    "file": "favicon/icon-192.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/fc453716-b196-41f6-9089-ef33f7a2bbb2/w192,h192,rtfit,bg,el1,ex1,fpng/image.png?v=1744393607655"
+  },
+  {
+    "group": "favicon",
+    "label": "icon-32.png",
+    "file": "favicon/icon-32.png",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/fc453716-b196-41f6-9089-ef33f7a2bbb2/w32,h32,rtfit,bg,el1,ex1,fpng/image.png?v=1744393607655"
+  },
+  {
+    "group": "favicon",
+    "label": "favicon.ico",
+    "file": "favicon/favicon.ico",
+    "source": "https://www.lilians.es/wp-content/uploads/go-x/u/fc453716-b196-41f6-9089-ef33f7a2bbb2/w16,h16,rtfit,bg,el1,ex1,fico/image.ico?v=1744393607655"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-400italic-latin-ext.woff2",
+    "file": "fonts/Roboto-400italic-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHQuAb-k2Qn.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-400italic-latin.woff2",
+    "file": "fonts/Roboto-400italic-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHQuAj-kw.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-400-latin-ext.woff2",
+    "file": "fonts/Roboto-400-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-400-latin.woff2",
+    "file": "fonts/Roboto-400-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-500-latin-ext.woff2",
+    "file": "fonts/Roboto-500-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-500-latin.woff2",
+    "file": "fonts/Roboto-500-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-700-latin-ext.woff2",
+    "file": "fonts/Roboto-700-latin-ext.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2"
+  },
+  {
+    "group": "font",
+    "label": "Roboto-700-latin.woff2",
+    "file": "fonts/Roboto-700-latin.woff2",
+    "source": "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2"
+  }
+]

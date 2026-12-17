@@ -1,0 +1,326 @@
+{
+  "ajustes": {
+    "nombreSitio": "Lilian's Artesanía",
+    "logotipo": "logo.png",
+    "descripcionSeo": "Más de 30 años de experiencia en la fabricación y venta de mantillas y velos de novia bordados a mano en seda natural por artesanos . Auténticas obras de arte para vestir en tu boda.",
+    "email": "info@lilians.es",
+    "emailPedidos": "info@lilians.es",
+    "whatsapp": "+34 722 500 927",
+    "direccion": {
+      "calle": "Cjón. del Pico, 1",
+      "poblacion": "Santo Domingo",
+      "provincia": "Madrid",
+      "pais": "España"
+    },
+    "horario": "07:00-18:00, 07:00-18:00, 07:00-18:00, 07:00-18:00, 07:00-18:00",
+    "latitud": 40.6244093,
+    "longitud": -3.5750075,
+    "pieTexto1": "Lilian's Artesanía    WhatsApp: +34 722 500 927",
+    "pieTexto2": "eMail: info@lilians.es",
+    "tituloTienda": "Tienda",
+    "imagenTienda": "hero-tienda.png"
+  },
+  "inicio": {
+    "titular": "Visite nuestro catálogo de Mantillas y Velos 100% Artesanales",
+    "galeria": [
+      {
+        "file": "slider-01.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-02.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-03.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-04.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-05.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-06.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-07.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-08.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-09.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-10.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-11.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-12.jpg",
+        "alt": ""
+      },
+      {
+        "file": "slider-13.png",
+        "alt": ""
+      }
+    ],
+    "tarjetas": [
+      {
+        "file": "card-1-velos.jpg",
+        "titulo": "VELOS",
+        "enlace": "/productos/Velos-de-Novia-c178813758",
+        "alt": "Velos"
+      },
+      {
+        "file": "card-2-mantillas.jpg",
+        "titulo": "MANTILLAS",
+        "enlace": "/productos/Mantillas-de-Seda-Natural-c178815017",
+        "alt": "Mantillas"
+      }
+    ]
+  },
+  "paginas": [
+    {
+      "slug": "sobre-nosotros",
+      "titulo": "Sobre nosotros",
+      "seoTitle": "Sobre nosotros",
+      "seoDescription": "",
+      "bloques": [
+        {
+          "blockType": "hero",
+          "texto": "La mayor colección de velos y mantillas para novias y madrinas de España",
+          "image": "slider-05.jpg",
+          "estilo": "centrado"
+        },
+        {
+          "blockType": "dosColumnas",
+          "image": "fondo-seccion-about.png",
+          "alt": "Revista especializada con una mantilla de Lilians",
+          "titulo": "Sobre Nosotros",
+          "html": "<h2>Sobre Nosotros</h2>\n<p>Somos una empresa con más de 30 años de experiencia en la manufactura y venta de mantillas y velos todos bordados a mano  por artesanos en seda natural.</p>\n<p>Auténticas obras de arte para vestir en el día más señalado. Solo ofrecemos productos de máxima calidad, nada de hechos a máquina.</p>\n<p>En Lilians Artesanía encontrará solo lo mejor en velos y mantillas para novias y madrinas.</p>\n<p>Todos nuestros productos estan fabricados y bordados a mano por autenticos artesanos 100% en seda natural</p>\n<p>Disponemos de un amplio catálogo de mantillas y velos en diferentes colores y tamaños para que encuentre lo que está buscando.</p>\n<p>Si no lo encuentra, preguntenos para que podamos ayudarle.</p>\n<p>Visite los productos para ver los modelos, diseños y tamaños disponibles.</p>",
+          "fondo": "#e9e3dd"
+        },
+        {
+          "blockType": "titulo",
+          "texto": "Galería de Imágenes",
+          "nivel": "h1"
+        },
+        {
+          "blockType": "galeria",
+          "porVista": "3",
+          "imagenes": [
+            {
+              "file": "about-01.jpg",
+              "pie": "Feria de Novias",
+              "alt": "FERIA DE NOVIAS"
+            },
+            {
+              "file": "about-02.jpg",
+              "pie": "Feria de Novias",
+              "alt": "FERIA DE NOVIAS"
+            },
+            {
+              "file": "about-03.jpg",
+              "pie": "Feria de Novias",
+              "alt": "FERIA DE NOVIAS"
+            },
+            {
+              "file": "about-04.jpg",
+              "pie": "Revistas Especializadas",
+              "alt": "REVISTAS ESPECIALIZADAS"
+            },
+            {
+              "file": "about-05.jpg",
+              "pie": "Bodas famosas",
+              "alt": "FAMOSOS CON NUESTROS PRODUCTOS"
+            },
+            {
+              "file": "about-06.jpg",
+              "pie": "",
+              "alt": "Mantilla de novia"
+            },
+            {
+              "file": "about-07.jpg",
+              "pie": "",
+              "alt": "Velo de novia bordado a mano"
+            },
+            {
+              "file": "about-08.jpg",
+              "pie": "",
+              "alt": "Mantilla bordada a mano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "profesionales",
+      "titulo": "Profesionales",
+      "seoTitle": "Profesionales",
+      "seoDescription": "Si eres un profesional del sector de la moda, modisto, tienda, etc. registrate aquí para obtener tu descuento directo durante la compra.",
+      "bloques": [
+        {
+          "blockType": "hero",
+          "texto": "Profesionales",
+          "entradilla": "Tras el registro y confirmar que eres profesional del sector, te remitiremos un descuento directo en todas tus compras en nuestra plataforma.",
+          "image": "hero-profesionales.jpg",
+          "estilo": "tarjeta"
+        },
+        {
+          "blockType": "formulario",
+          "tipo": "profesionales",
+          "tituloLateral": "Registro para Profesionales"
+        }
+      ]
+    },
+    {
+      "slug": "profesionales/promocion-profesionales",
+      "titulo": "Promoción Profesionales",
+      "seoTitle": "Promoción Profesionales",
+      "seoDescription": "Si eres un profesional del sector de la moda, modisto, tienda, etc. registrate aquí para obtener tu descuento directo durante la compra.",
+      "bloques": [
+        {
+          "blockType": "hero",
+          "texto": "Exclusivamente para Profesionales",
+          "entradilla": "Regístrate como profesional y te enviamos el cupón de descuento para la compra de este precioso Velo de Oro!",
+          "image": "hero-profesionales.jpg",
+          "estilo": "tarjeta",
+          "curvaInferior": true
+        },
+        {
+          "blockType": "formulario",
+          "tipo": "promocion",
+          "tituloLateral": "Registro para Profesionales"
+        },
+        {
+          "blockType": "imagen",
+          "file": "promo-velo-h2mo.jpg",
+          "enlace": "/productos/H2MO-Velo-Novia-p737420212",
+          "alt": "Velo de novia H2MO"
+        }
+      ]
+    },
+    {
+      "slug": "politica-de-privacidad",
+      "titulo": "Política de privacidad",
+      "seoTitle": "Política de privacidad",
+      "seoDescription": "",
+      "bloques": [
+        {
+          "blockType": "hero",
+          "texto": "Política de privacidad",
+          "image": "hero-tienda.png",
+          "estilo": "banda"
+        },
+        {
+          "blockType": "titulo",
+          "texto": "Política de privacidad",
+          "nivel": "h1",
+          "fuente": "sans"
+        },
+        {
+          "blockType": "texto",
+          "html": "<p><strong>Política de Privacidad del sitio WEB</strong></p>\n<p><br>I. POLÍTICA DE PRIVACIDAD Y PROTECCIÓN DE DATOS<br>Respetando lo establecido en la legislación vigente, Lilians Artesanía (en adelante, también Sitio Web) se compromete a adoptar las medidas técnicas y organizativas necesarias, según el nivel de seguridad adecuado al riesgo de los datos recogidos.</p>\n<p>Leyes que incorpora esta política de privacidad<br>Esta política de privacidad está adaptada a la normativa española y europea vigente en materia de protección de datos personales en internet. En concreto, la misma respeta las siguientes normas:</p>\n<p>El Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD).<br>La Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPD-GDD).<br>El Real Decreto 1720/2007, de 21 de diciembre, por el que se aprueba el Reglamento de desarrollo de la Ley Orgánica 15/1999, de 13 de diciembre, de Protección de Datos de Carácter Personal (RDLOPD).<br>La Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE).<br>Identidad del responsable del tratamiento de los datos personales<br>El responsable del tratamiento de los datos personales recogidos en Lilians Artesanía es: Departamento de Informática (en adelante, Responsable del tratamiento). Sus datos de contacto son los siguientes:</p>\n<p>Dirección: Callejón del Pico 1, 28120 Algete, Madrid<br>Email de contacto: info@lilians.es</p>\n<p>Registro de Datos de Carácter Personal<br>En cumplimiento de lo establecido en el RGPD y la LOPD-GDD, le informamos que los datos personales recabados por Lilians Artesanía, mediante los formularios extendidos en sus páginas quedarán incorporados y serán tratados en nuestro fichero con el fin de poder facilitar, agilizar y cumplir los compromisos establecidos entre Lilians Artesanía y el Usuario o el mantenimiento de la relación que se establezca en los formularios que este rellene, o para atender una solicitud o consulta del mismo. Asimismo, de conformidad con lo previsto en el RGPD y la LOPD-GDD, salvo que sea de aplicación la excepción prevista en el artículo 30.5 del RGPD, se mantiene un registro de actividades de tratamiento que especifica, según sus finalidades, las actividades de tratamiento llevadas a cabo y las demás circunstancias establecidas en el RGPD.</p>\n<p>Principios aplicables al tratamiento de los datos personales<br>El tratamiento de los datos personales del Usuario se someterá a los siguientes principios recogidos en el artículo 5 del RGPD y en el artículo 4 y siguientes de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales:</p>\n<p>Principio de licitud, lealtad y transparencia: se requerirá en todo momento el consentimiento del Usuario previa información completamente transparente de los fines para los cuales se recogen los datos personales.<br>Principio de limitación de la finalidad: los datos personales serán recogidos con fines determinados, explícitos y legítimos.<br>Principio de minimización de datos: los datos personales recogidos serán únicamente los estrictamente necesarios en relación con los fines para los que son tratados.<br>Principio de exactitud: los datos personales deben ser exactos y estar siempre actualizados.<br>Principio de limitación del plazo de conservación: los datos personales solo serán mantenidos de forma que se permita la identificación del Usuario durante el tiempo necesario para los fines de su tratamiento.<br>Principio de integridad y confidencialidad: los datos personales serán tratados de manera que se garantice su seguridad y confidencialidad.<br>Principio de responsabilidad proactiva: el Responsable del tratamiento será responsable de asegurar que los principios anteriores se cumplen.<br>Categorías de datos personales<br>Las categorías de datos que se tratan en Lilians Artesanía son únicamente datos identificativos. En ningún caso, se tratan categorías especiales de datos personales en el sentido del artículo 9 del RGPD.</p>\n<p>Base legal para el tratamiento de los datos personales<br>La base legal para el tratamiento de los datos personales es el consentimiento. Lilians Artesanía se compromete a recabar el consentimiento expreso y verificable del Usuario para el tratamiento de sus datos personales para uno o varios fines específicos.</p>\n<p>El Usuario tendrá derecho a retirar su consentimiento en cualquier momento. Será tan fácil retirar el consentimiento como darlo. Como regla general, la retirada del consentimiento no condicionará el uso del Sitio Web.</p>\n<p>En las ocasiones en las que el Usuario deba o pueda facilitar sus datos a través de formularios para realizar consultas, solicitar información o por motivos relacionados con el contenido del Sitio Web, se le informará en caso de que la cumplimentación de alguno de ellos sea obligatoria debido a que los mismos sean imprescindibles para el correcto desarrollo de la operación realizada.</p>\n<p>Fines del tratamiento a que se destinan los datos personales<br>Los datos personales son recabados y gestionados por Lilians Artesanía con la finalidad de poder facilitar, agilizar y cumplir los compromisos establecidos entre el Sitio Web y el Usuario o el mantenimiento de la relación que se establezca en los formularios que este último rellene o para atender una solicitud o consulta.</p>\n<p>Igualmente, los datos podrán ser utilizados con una finalidad comercial de personalización, operativa y estadística, y actividades propias del objeto social de Lilians Artesanía, así como para la extracción, almacenamiento de datos y estudios de marketing para adecuar el Contenido ofertado al Usuario, así como mejorar la calidad, funcionamiento y navegación por el Sitio Web.</p>\n<p>En el momento en que se obtengan los datos personales, se informará al Usuario acerca del fin o fines específicos del tratamiento a que se destinarán los datos personales; es decir, del uso o usos que se dará a la información recopilada.</p>\n<p>Períodos de retención de los datos personales<br>Los datos personales solo serán retenidos durante el tiempo mínimo necesario para los fines de su tratamiento y, en todo caso, únicamente durante el siguiente plazo: , o hasta que el Usuario solicite su supresión.</p>\n<p>En el momento en que se obtengan los datos personales, se informará al Usuario acerca del plazo durante el cual se conservarán los datos personales o, cuando eso no sea posible, los criterios utilizados para determinar este plazo.</p>\n<p>Destinatarios de los datos personales<br>Los datos personales del Usuario serán compartidos con los siguientes destinatarios o categorías de destinatarios:</p>\n<p><br>En caso de que el Responsable del tratamiento tenga la intención de transferir datos personales a un tercer país u organización internacional, en el momento en que se obtengan los datos personales, se informará al Usuario acerca del tercer país u organización internacional al cual se tiene la intención de transferir los datos, así como de la existencia o ausencia de una decisión de adecuación de la Comisión.</p>\n<p>Datos personales de menores de edad<br>Respetando lo establecido en los artículos 8 del RGPD y 7 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, solo los mayores de 14 años podrán otorgar su consentimiento para el tratamiento de sus datos personales de forma lícita por Lilians Artesanía. Si se trata de un menor de 14 años, será necesario el consentimiento de los padres o tutores para el tratamiento, y este solo se considerará lícito en la medida en la que los mismos lo hayan autorizado.</p>\n<p>Secreto y seguridad de los datos personales<br>Lilians Artesanía se compromete a adoptar las medidas técnicas y organizativas necesarias, según el nivel de seguridad adecuado al riesgo de los datos recogidos, de forma que se garantice la seguridad de los datos de carácter personal y se evite la destrucción, pérdida o alteración accidental o ilícita de datos personales transmitidos, conservados o tratados de otra forma, o la comunicación o acceso no autorizados a dichos datos.</p>\n<p>El Sitio Web cuenta con un certificado SSL (Secure Socket Layer), que asegura que los datos personales se transmiten de forma segura y confidencial, al ser la transmisión de los datos entre el servidor y el Usuario, y en retroalimentación, totalmente cifrada o encriptada.</p>\n<p>Sin embargo, debido a que Lilians Artesanía no puede garantizar la inexpugnabilidad de internet ni la ausencia total de hackers u otros que accedan de modo fraudulento a los datos personales, el Responsable del tratamiento se compromete a comunicar al Usuario sin dilación indebida cuando ocurra una violación de la seguridad de los datos personales que sea probable que entrañe un alto riesgo para los derechos y libertades de las personas físicas. Siguiendo lo establecido en el artículo 4 del RGPD, se entiende por violación de la seguridad de los datos personales toda violación de la seguridad que ocasione la destrucción, pérdida o alteración accidental o ilícita de datos personales transmitidos, conservados o tratados de otra forma, o la comunicación o acceso no autorizados a dichos datos.</p>\n<p>Los datos personales serán tratados como confidenciales por el Responsable del tratamiento, quien se compromete a informar de y a garantizar por medio de una obligación legal o contractual que dicha confidencialidad sea respetada por sus empleados, asociados, y toda persona a la cual le haga accesible la información.</p>\n<p>Derechos derivados del tratamiento de los datos personales<br>El Usuario tiene sobre Lilians Artesanía y podrá, por tanto, ejercer frente al Responsable del tratamiento los siguientes derechos reconocidos en el RGPD y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales:</p>\n<p>Derecho de acceso: Es el derecho del Usuario a obtener confirmación de si Lilians Artesanía está tratando o no sus datos personales y, en caso afirmativo, obtener información sobre sus datos concretos de carácter personal y del tratamiento que Lilians Artesanía haya realizado o realice, así como, entre otra, de la información disponible sobre el origen de dichos datos y los destinatarios de las comunicaciones realizadas o previstas de los mismos.<br>Derecho de rectificación: Es el derecho del Usuario a que se modifiquen sus datos personales que resulten ser inexactos o, teniendo en cuenta los fines del tratamiento, incompletos.<br>Derecho de supresión (\"el derecho al olvido\"): Es el derecho del Usuario, siempre que la legislación vigente no establezca lo contrario, a obtener la supresión de sus datos personales cuando estos ya no sean necesarios para los fines para los cuales fueron recogidos o tratados; el Usuario haya retirado su consentimiento al tratamiento y este no cuente con otra base legal; el Usuario se oponga al tratamiento y no exista otro motivo legítimo para continuar con el mismo; los datos personales hayan sido tratados ilícitamente; los datos personales deban suprimirse en cumplimiento de una obligación legal; o los datos personales hayan sido obtenidos producto de una oferta directa de servicios de la sociedad de la información a un menor de 14 años. Además de suprimir los datos, el Responsable del tratamiento, teniendo en cuenta la tecnología disponible y el coste de su aplicación, deberá adoptar medidas razonables para informar a los responsables que estén tratando los datos personales de la solicitud del interesado de supresión de cualquier enlace a esos datos personales.<br>Derecho a la limitación del tratamiento: Es el derecho del Usuario a limitar el tratamiento de sus datos personales. El Usuario tiene derecho a obtener la limitación del tratamiento cuando impugne la exactitud de sus datos personales; el tratamiento sea ilícito; el Responsable del tratamiento ya no necesite los datos personales, pero el Usuario lo necesite para hacer reclamaciones; y cuando el Usuario se haya opuesto al tratamiento.<br>Derecho a la portabilidad de los datos: En caso de que el tratamiento se efectúe por medios automatizados, el Usuario tendrá derecho a recibir del Responsable del tratamiento sus datos personales en un formato estructurado, de uso común y lectura mecánica, y a transmitirlos a otro responsable del tratamiento. Siempre que sea técnicamente posible, el Responsable del tratamiento transmitirá directamente los datos a ese otro responsable.<br>Derecho de oposición: Es el derecho del Usuario a que no se lleve a cabo el tratamiento de sus datos de carácter personal o se cese el tratamiento de los mismos por parte de Lilians Artesanía.<br>Derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado, incluida la elaboración de perfiles: Es el derecho del Usuario a no ser objeto de una decisión individualizada basada únicamente en el tratamiento automatizado de sus datos personales, incluida la elaboración de perfiles, existente salvo que la legislación vigente establezca lo contrario.<br>Así pues, el Usuario podrá ejercitar sus derechos mediante comunicación escrita dirigida al Responsable del tratamiento con la referencia \"RGPD-lilians.es\", especificando:</p>\n<p>Nombre, apellidos del Usuario y copia del DNI. En los casos en que se admita la representación, será también necesaria la identificación por el mismo medio de la persona que representa al Usuario, así como el documento acreditativo de la representación. La fotocopia del DNI podrá ser sustituida, por cualquier otro medio válido en derecho que acredite la identidad.<br>Petición con los motivos específicos de la solicitud o información a la que se quiere acceder.<br>Domicilio a efecto de notificaciones.<br>Fecha y firma del solicitante.<br>Todo documento que acredite la petición que formula.<br>Esta solicitud y todo otro documento adjunto podrá enviarse a la siguiente dirección y/o correo electrónico:</p>\n<p>Dirección postal: Callejón del Pico 1, 28120 Algete, Madrid<br>Correo electrónico: info@lilians.es</p>\n<p>Enlaces a sitios web de terceros<br>El Sitio Web puede incluir hipervínculos o enlaces que permiten acceder a páginas web de terceros distintos de Lilians Artesanía, y que por tanto no son operados por Lilians Artesanía. Los titulares de dichos sitios web dispondrán de sus propias políticas de protección de datos, siendo ellos mismos, en cada caso, responsables de sus propios ficheros y de sus propias prácticas de privacidad.</p>\n<p>Reclamaciones ante la autoridad de control<br>En caso de que el Usuario considere que existe un problema o infracción de la normativa vigente en la forma en la que se están tratando sus datos personales, tendrá derecho a la tutela judicial efectiva y a presentar una reclamación ante una autoridad de control, en particular, en el Estado en el que tenga su residencia habitual, lugar de trabajo o lugar de la supuesta infracción. En el caso de España, la autoridad de control es la Agencia Española de Protección de Datos (https://www.aepd.es/).</p>\n<p>II. ACEPTACIÓN Y CAMBIOS EN ESTA POLÍTICA DE PRIVACIDAD<br>Es necesario que el Usuario haya leído y esté conforme con las condiciones sobre la protección de datos de carácter personal contenidas en esta Política de Privacidad, así como que acepte el tratamiento de sus datos personales para que el Responsable del tratamiento pueda proceder al mismo en la forma, durante los plazos y para las finalidades indicadas. El uso del Sitio Web implicará la aceptación de la Política de Privacidad del mismo.</p>\n<p>Lilians Artesanía se reserva el derecho a modificar su Política de Privacidad, de acuerdo a su propio criterio, o motivado por un cambio legislativo, jurisprudencial o doctrinal de la Agencia Española de Protección de Datos. Los cambios o actualizaciones de esta Política de Privacidad no serán notificados de forma explícita al Usuario. Se recomienda al Usuario consultar esta página de forma periódica para estar al tanto de los últimos cambios o actualizaciones.</p>\n<p>Esta Política de Privacidad fue actualizada para adaptarse al Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD) y a la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "aviso-legal",
+      "titulo": "Aviso legal",
+      "seoTitle": "Aviso legal",
+      "seoDescription": "",
+      "bloques": [
+        {
+          "blockType": "titulo",
+          "texto": "Aviso legal",
+          "nivel": "h1",
+          "fuente": "sans"
+        },
+        {
+          "blockType": "texto",
+          "html": "<p><strong>Aviso Legal</strong></p>\n<p>I. INFORMACIÓN GENERAL<br>En cumplimiento con el deber de información dispuesto en la Ley 34/2002 de Servicios de la Sociedad de la Información y el Comercio Electrónico (LSSI-CE) de 11 de julio, se facilitan a continuación los siguientes datos de información general de este sitio web:</p>\n<p>La titularidad de este sitio web, lilians.es, (en adelante, Sitio Web) la ostenta: Faruta S.L., provista de NIF: B81045874 e inscrita en: Registro Mercantil de Madrid con los siguientes datos registrales: Hoja M-143775, Folio 121, Tomo 8935, Sección 8ª del 24 de Enero de 1995, y cuyos datos de contacto son:</p>\n<p>Dirección: Callejón del Pico 1, 28120 Algete, Madrid<br>Teléfono de contacto: +34 722500927<br>Email de contacto: info@lilians.es</p>\n<p>II. TÉRMINOS Y CONDICIONES GENERALES DE USO<br>El objeto de las condiciones: El Sitio Web<br>El objeto de las presentes Condiciones Generales de Uso (en adelante, Condiciones) es regular el acceso y la utilización del Sitio Web. A los efectos de las presentes Condiciones se entenderá como Sitio Web: la apariencia externa de los interfaces de pantalla, tanto de forma estática como de forma dinámica, es decir, el árbol de navegación; y todos los elementos integrados tanto en los interfaces de pantalla como en el árbol de navegación (en adelante, Contenidos) y todos aquellos servicios o recursos en línea que en su caso ofrezca a los Usuarios (en adelante, Servicios).</p>\n<p><strong>Debido a que este producto es considerado producto de un solo día y para ocasiones especiales, no se admite devolución. Se admite cambio POR PRODUCTO DE IGUAL O SUPERIOR VALOR dentro de 7 dias después de la venta sin que se haya sufrido daños o desgastes. El comprador se encarga de gastos de transporte para el cambio.</strong></p>\n<p>Lilians Artesanía se reserva la facultad de modificar, en cualquier momento, y sin aviso previo, la presentación y configuración del Sitio Web y de los Contenidos y Servicios que en él pudieran estar incorporados. El Usuario reconoce y acepta que en cualquier momento Lilians Artesanía pueda interrumpir, desactivar y/o cancelar cualquiera de estos elementos que se integran en el Sitio Web o el acceso a los mismos.</p>\n<p>El acceso al Sitio Web por el Usuario tiene carácter libre y, por regla general, es gratuito sin que el Usuario tenga que proporcionar una contraprestación para poder disfrutar de ello, salvo en lo relativo al coste de conexión a través de la red de telecomunicaciones suministrada por el proveedor de acceso que hubiere contratado el Usuario.</p>\n<p>La utilización de alguno de los Contenidos o Servicios del Sitio Web podrá hacerse mediante la suscripción o registro previo del Usuario.</p>\n<p>El Usuario<br>El acceso, la navegación y uso del Sitio Web, confiere la condición de Usuario, por lo que se aceptan, desde que se inicia la navegación por el Sitio Web, todas las Condiciones aquí establecidas, así como sus ulteriores modificaciones, sin perjuicio de la aplicación de la correspondiente normativa legal de obligado cumplimiento según el caso. Dada la relevancia de lo anterior, se recomienda al Usuario leerlas cada vez que visite el Sitio Web.</p>\n<p>El Sitio Web de Lilians Artesanía proporciona gran diversidad de información, servicios y datos. El Usuario asume su responsabilidad para realizar un uso correcto del Sitio Web. Esta responsabilidad se extenderá a:</p>\n<p>Un uso de la información, Contenidos y/o Servicios y datos ofrecidos por Lilians Artesanía sin que sea contrario a lo dispuesto por las presentes Condiciones, la Ley, la moral o el orden público, o que de cualquier otro modo puedan suponer lesión de los derechos de terceros o del mismo funcionamiento del Sitio Web.<br>La veracidad y licitud de las informaciones aportadas por el Usuario en los formularios extendidos por Lilians Artesanía para el acceso a ciertos Contenidos o Servicios ofrecidos por el Sitio Web. En todo caso, el Usuario notificará de forma inmediata a Lilians Artesanía acerca de cualquier hecho que permita el uso indebido de la información registrada en dichos formularios, tales como, pero no solo, el robo, extravío, o el acceso no autorizado a identificadores y/o contraseñas, con el fin de proceder a su inmediata cancelación.<br>El mero acceso a este Sitio Web no supone entablar ningún tipo de relación de carácter comercial entre Lilians Artesanía y el Usuario.</p>\n<p>El Usuario declara ser mayor de edad y disponer de la capacidad jurídica suficiente para vincularse por las presentes Condiciones. Por lo tanto, este Sitio Web de Lilians Artesanía no se dirige a menores de edad. Lilians Artesanía declina cualquier responsabilidad por el incumplimiento de este requisito.</p>\n<p>El Sitio Web está dirigido principalmente a Usuarios residentes en España. Lilians Artesanía no asegura que el Sitio Web cumpla con legislaciones de otros países, ya sea total o parcialmente. Si el Usuario reside o tiene su domiciliado en otro lugar y decide acceder y/o navegar en el Sitio Web lo hará bajo su propia responsabilidad, deberá asegurarse de que tal acceso y navegación cumple con la legislación local que le es aplicable, no asumiendo Lilians Artesanía responsabilidad alguna que se pueda derivar de dicho acceso.</p>\n<p>III. ACCESO Y NAVEGACIÓN EN EL SITIO WEB: EXCLUSIÓN DE GARANTÍAS Y RESPONSABILIDAD<br>Lilians Artesanía no garantiza la continuidad, disponibilidad y utilidad del Sitio Web, ni de los Contenidos o Servicios. Lilians Artesanía hará todo lo posible por el buen funcionamiento del Sitio Web, sin embargo, no se responsabiliza ni garantiza que el acceso a este Sitio Web no vaya a ser ininterrumpido o que esté libre de error.</p>\n<p>Tampoco se responsabiliza o garantiza que el contenido o software al que pueda accederse a través de este Sitio Web, esté libre de error o cause un daño al sistema informático (software y hardware) del Usuario. En ningún caso Lilians Artesanía será responsable por las pérdidas, daños o perjuicios de cualquier tipo que surjan por el acceso, navegación y el uso del Sitio Web, incluyéndose, pero no limitándose, a los ocasionados a los sistemas informáticos o los provocados por la introducción de virus.</p>\n<p>Lilians Artesanía tampoco se hace responsable de los daños que pudiesen ocasionarse a los usuarios por un uso inadecuado de este Sitio Web. En particular, no se hace responsable en modo alguno de las caídas, interrupciones, falta o defecto de las telecomunicaciones que pudieran ocurrir.</p>\n<p>IV. POLÍTICA DE ENLACES<br>El Usuario o tercero que realice un hipervínculo desde una página web de otro, distinto, sitio web al Sitio Web de Lilians Artesanía deberá saber que:</p>\n<p>No se permite la reproducción —total o parcialmente— de ninguno de los Contenidos y/o Servicios del Sitio Web sin autorización expresa de Lilians Artesanía.</p>\n<p>No se permite tampoco ninguna manifestación falsa, inexacta o incorrecta sobre el Sitio Web de Lilians Artesanía, ni sobre los Contenidos y/o Servicios del mismo.</p>\n<p>A excepción del hipervínculo, el sitio web en el que se establezca dicho hiperenlace no contendrá ningún elemento, de este Sitio Web, protegido como propiedad intelectual por el ordenamiento jurídico español, salvo autorización expresa de Lilians Artesanía.</p>\n<p>El establecimiento del hipervínculo no implicará la existencia de relaciones entre Lilians Artesanía y el titular del sitio web desde el cual se realice, ni el conocimiento y aceptación de Lilians Artesanía de los contenidos, servicios y/o actividades ofrecidas en dicho sitio web, y viceversa.</p>\n<p>V. PROPIEDAD INTELECTUAL E INDUSTRIAL<br>Lilians Artesanía por sí o como parte cesionaria, es titular de todos los derechos de propiedad intelectual e industrial del Sitio Web, así como de los elementos contenidos en el mismo (a título enunciativo y no exhaustivo, imágenes, sonido, audio, vídeo, software o textos, marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, programas de ordenador necesarios para su funcionamiento, acceso y uso, etc.). Serán, por consiguiente, obras protegidas como propiedad intelectual por el ordenamiento jurídico español, siéndoles aplicables tanto la normativa española y comunitaria en este campo, como los tratados internacionales relativos a la materia y suscritos por España.</p>\n<p>Todos los derechos reservados. En virtud de lo dispuesto en la Ley de Propiedad Intelectual, quedan expresamente prohibidas la reproducción, la distribución y la comunicación pública, incluida su modalidad de puesta a disposición, de la totalidad o parte de los contenidos de esta página web, con fines comerciales, en cualquier soporte y por cualquier medio técnico, sin la autorización de Lilians Artesanía.</p>\n<p>El Usuario se compromete a respetar los derechos de propiedad intelectual e industrial de Lilians Artesanía. Podrá visualizar los elementos del Sitio Web o incluso imprimirlos, copiarlos y almacenarlos en el disco duro de su ordenador o en cualquier otro soporte físico siempre y cuando sea, exclusivamente, para su uso personal. El Usuario, sin embargo, no podrá suprimir, alterar, o manipular cualquier dispositivo de protección o sistema de seguridad que estuviera instalado en el Sitio Web.</p>\n<p>En caso de que el Usuario o tercero considere que cualquiera de los Contenidos del Sitio Web suponga una violación de los derechos de protección de la propiedad intelectual, deberá comunicarlo inmediatamente a Lilians Artesanía a través de los datos de contacto del apartado de INFORMACIÓN GENERAL de este Aviso Legal y Condiciones Generales de Uso.</p>\n<p>VI. ACCIONES LEGALES, LEGISLACIÓN APLICABLE Y JURISDICCIÓN<br>Lilians Artesanía se reserva la facultad de presentar las acciones civiles o penales que considere necesarias por la utilización indebida del Sitio Web y Contenidos, o por el incumplimiento de las presentes Condiciones.</p>\n<p>La relación entre el Usuario y Lilians Artesanía se regirá por la normativa vigente y de aplicación en el territorio español. De surgir cualquier controversia en relación con la interpretación y/o a la aplicación de estas Condiciones las partes someterán sus conflictos a la jurisdicción ordinaria sometiéndose a los jueces y tribunales que correspondan conforme a derecho.</p>"
+        }
+      ]
+    },
+    {
+      "slug": "politica-de-cookies",
+      "titulo": "Política de Cookies",
+      "seoTitle": "Política de Cookies",
+      "seoDescription": "",
+      "bloques": [
+        {
+          "blockType": "titulo",
+          "texto": "Política de Cookies",
+          "nivel": "h1",
+          "fuente": "sans"
+        },
+        {
+          "blockType": "texto",
+          "html": "<p><strong>Política de Cookies</strong></p>\n<p>El acceso a este Sitio Web puede implicar la utilización de cookies. Las cookies son pequeñas cantidades de información que se almacenan en el navegador utilizado por cada Usuario —en los distintos dispositivos que pueda utilizar para navegar— para que el servidor recuerde cierta información que posteriormente y únicamente el servidor que la implementó leerá. Las cookies facilitan la navegación, la hacen más amigable, y no dañan el dispositivo de navegación.</p>\n<p>Las cookies son procedimientos automáticos de recogida de información relativa a las preferencias determinadas por el Usuario durante su visita al Sitio Web con el fin de reconocerlo como Usuario, y personalizar su experiencia y el uso del Sitio Web, y pueden también, por ejemplo, ayudar a identificar y resolver errores.</p>\n<p>La información recabada a través de las cookies puede incluir la fecha y hora de visitas al Sitio Web, las páginas visionadas, el tiempo que ha estado en el Sitio Web y los sitios visitados justo antes y después del mismo. Sin embargo, ninguna cookie permite que esta misma pueda contactarse con el número de teléfono del Usuario o con cualquier otro medio de contacto personal. Ninguna cookie puede extraer información del disco duro del Usuario o robar información personal. La única manera de que la información privada del Usuario forme parte del archivo Cookie es que el usuario dé personalmente esa información al servidor.</p>\n<p>Las cookies que permiten identificar a una persona se consideran datos personales. Por tanto, a las mismas les será de aplicación la Política de Privacidad anteriormente descrita. En este sentido, para la utilización de las mismas será necesario el consentimiento del Usuario. Este consentimiento será comunicado, en base a una elección auténtica, ofrecido mediante una decisión afirmativa y positiva, antes del tratamiento inicial, removible y documentado.</p>\n<p>Cookies propias<br>Son aquellas cookies que son enviadas al ordenador o dispositivo del Usuario y gestionadas exclusivamente por Lilians Artesanía para el mejor funcionamiento del Sitio Web. La información que se recaba se emplea para mejorar la calidad del Sitio Web y su Contenido y su experiencia como Usuario. Estas cookies permiten reconocer al Usuario como visitante recurrente del Sitio Web y adaptar el contenido para ofrecerle contenidos que se ajusten a sus preferencias.</p>\n<p>Deshabilitar, rechazar y eliminar cookies<br>El Usuario puede deshabilitar, rechazar y eliminar las cookies —total o parcialmente— instaladas en su dispositivo mediante la configuración de su navegador (entre los que se encuentran, por ejemplo, Chrome, Firefox, Safari, Explorer). En este sentido, los procedimientos para rechazar y eliminar las cookies pueden diferir de un navegador de Internet a otro. En consecuencia, el Usuario debe acudir a las instrucciones facilitadas por el propio navegador de Internet que esté utilizando. En el supuesto de que rechace el uso de cookies —total o parcialmente— podrá seguir usando el Sitio Web, si bien podrá tener limitada la utilización de algunas de las prestaciones del mismo.</p>"
+        }
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "etiqueta": "Inicio",
+      "tipo": "url",
+      "url": "/",
+      "orden": 1
+    },
+    {
+      "etiqueta": "Productos",
+      "tipo": "categorias",
+      "orden": 2
+    },
+    {
+      "etiqueta": "Profesionales",
+      "tipo": "pagina",
+      "pagina": "profesionales",
+      "orden": 3
+    },
+    {
+      "etiqueta": "Promoción Profesionales",
+      "tipo": "pagina",
+      "pagina": "profesionales/promocion-profesionales",
+      "orden": 1,
+      "padre": "Profesionales"
+    },
+    {
+      "etiqueta": "Sobre nosotros",
+      "tipo": "pagina",
+      "pagina": "sobre-nosotros",
+      "orden": 4
+    },
+    {
+      "etiqueta": "Política de privacidad",
+      "tipo": "pagina",
+      "pagina": "politica-de-privacidad",
+      "orden": 5
+    },
+    {
+      "etiqueta": "Aviso legal",
+      "tipo": "pagina",
+      "pagina": "aviso-legal",
+      "orden": 6
+    },
+    {
+      "etiqueta": "Política de Cookies",
+      "tipo": "pagina",
+      "pagina": "politica-de-cookies",
+      "orden": 7
+    }
+  ]
+}
