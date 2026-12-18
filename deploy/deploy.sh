@@ -11,7 +11,7 @@ PORT="${PORT:-3001}"
 BRANCH="${BRANCH:-main}"
 
 # Node 24 instalado por setup.sh (el Node del sistema puede ser la versión 20).
-export PATH="$NODE_LINK/bin:/usr/local/bin:/usr/bin:/bin"
+export PATH="$NODE_LINK/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 if [ ! -x "$NODE_LINK/bin/node" ]; then
   echo "ERROR: no existe $NODE_LINK/bin/node. Ejecuta primero: sudo bash deploy/setup.sh" >&2
   exit 1

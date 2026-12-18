@@ -79,7 +79,7 @@ if ! "$NODE_LINK/bin/node" -e 'process.exit(Number(process.versions.node.split("
   fi
   ln -sfn "$NODE_DIR" "$NODE_LINK"
 fi
-export PATH="${NODE_LINK}/bin:/usr/local/bin:/usr/bin:/bin"
+export PATH="${NODE_LINK}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 log "Node $(node -v) / npm $(npm -v)"
 
 # ---------- Usuario y código ----------
