@@ -80,6 +80,41 @@ Flujo de compra: el carrito vive en el navegador del cliente; al tramitar el ped
 
 En la máquina de producción conviven `/odon` (WordPress), `/pisos` (room-rental) y `/lilians` (esta aplicación). La aplicación se sirve con **nginx como proxy inverso** en la subruta `/lilians`, usando el `basePath` de Next.js y el server HTTPS de Tailscale que ya atiende el dominio `<equipo>.<tailnet>.ts.net`. La raíz `/` redirige a `/lilians` (aplicación por defecto).
 
+### Despliegue actual
+
+Estos son los datos concretos de la instalación actual (actualizado en diciembre de 2026):
+
+| Elemento | Valor |
+|---|---|
+| Servidor | Ubuntu 24.04, IP `192.168.0.200` (usuario de mantenimiento `picaderos`) |
+| URL pública | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net/lilians |
+| Panel | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net/lilians/admin |
+| Repositorio de trabajo | `/home/picaderos/projects/lilians` |
+| Aplicación desplegada | `/var/www/lilians` |
+| Imágenes subidas | `/var/www/lilians/media` |
+| Configuración y secretos | `/var/www/lilians/.env` (permisos `600`, no está en git) |
+| Servicio systemd | `/etc/systemd/system/lilians.service`, usuario `lilians` |
+| Node.js de la app | `/opt/lilians-node` (Node 24; el Node del sistema es la versión 20) |
+| Proceso Next.js | `127.0.0.1:3001` (`next start`, solo loopback) |
+| PostgreSQL | PostgreSQL 18 del sistema; rol y base de datos `lilians` |
+| nginx (locations) | `/etc/nginx/snippets/lilians-locations.conf` |
+| nginx (server HTTPS) | `/etc/nginx/sites-available/wordpress-staging.conf` (enlazado en `sites-enabled`) |
+| Copias de nginx | `/var/backups/lilians-nginx/` |
+| Copias de la app | `/var/backups/lilians/` |
+
+Otras rutas que conviven en el mismo servidor y **no se modifican**: `/odon/` (WordPress) y `/pisos/` (room-rental). `/` redirige a `/lilians`. Las fuentes se sirven además en `/fonts/` porque `fonts.css` usa rutas absolutas.
+
+Comandos útiles de mantenimiento:
+
+```bash
+sudo systemctl status lilians
+sudo journalctl -u lilians -f
+sudo nginx -t && sudo systemctl reload nginx
+sudo -u lilians git -C /var/www/lilians log --oneline -3
+```
+
+> Las credenciales del administrador no se guardan en el repositorio ni en este README. Se crean con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` durante la primera instalación y se pueden cambiar desde el panel (`/lilians/admin`).
+
 `deploy/setup.sh` deja todo preparado y es idempotente: instala Node.js 24 aparte en `/opt/lilians-node` (el Node del sistema puede ser la versión 20), crea el usuario `lilians`, clona el repositorio en `/var/www/lilians`, crea el rol y la base de datos en PostgreSQL, genera `.env`, ejecuta migraciones, seed inicial, build, instala systemd, incluye las locations de nginx en el server HTTPS existente y recarga nginx. No toca `/odon` ni `/pisos`.
 
 ### Primera instalación / actualización completa
