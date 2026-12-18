@@ -161,6 +161,32 @@ sudo bash deploy/setup.sh          # o bien: bash /var/www/lilians/deploy/deploy
 - Comprobación: `sudo nginx -t && sudo systemctl reload nginx` y `journalctl -u lilians -f`.
 - `https://<equipo>.<tailnet>.ts.net/lilians` y `https://<equipo>.<tailnet>.ts.net/lilians/admin`.
 
+### Certificados TLS de Tailscale y reparto de tráfico en nginx
+
+El dominio público actual es `picaderos-akoya-p5206-f-c015.tailf47365.ts.net` y el TLS lo termina nginx con el certificado emitido por Tailscale:
+
+- Certificado: `/etc/ssl/tailscale/picaderos-akoya-p5206-f-c015.tailf47365.ts.net.crt`
+- Clave privada: `/etc/ssl/tailscale/picaderos-akoya-p5206-f-c015.tailf47365.ts.net.key` (permisos `600`, solo root)
+- Notas de esa carpeta: `/etc/ssl/tailscale/readme.md`
+- Renovación: se genera/renueva con `tailscale cert` para ese nombre y se recarga nginx (`sudo nginx -t && sudo systemctl reload nginx`).
+
+El fichero de nginx que reparte el tráfico entre todas las aplicaciones es:
+
+- `/etc/nginx/sites-available/wordpress-staging.conf`
+- Enlazado como `/etc/nginx/sites-enabled/wordpress-staging.conf`
+- Se carga desde `/etc/nginx/nginx.conf` mediante `include /etc/nginx/sites-enabled/*;`
+
+Dentro de ese fichero:
+
+- El `server` de `443 ssl http2` es el que atiende el dominio de Tailscale y usa los certificados de `/etc/ssl/tailscale/`.
+- `include /etc/nginx/snippets/room-rental-locations.conf;` → `/pisos` a `127.0.0.1:3005`.
+- `include /etc/nginx/snippets/lilians-locations.conf;` → `/lilians` a `127.0.0.1:3001` y estáticos de esta app.
+- `location /odon/` → WordPress con PHP-FPM.
+- `location = / { return 302 /lilians; }` → la aplicación por defecto es esta.
+- El `server` del puerto `80` redirige todo a `https://$host$request_uri`.
+
+Las copias de seguridad de esa configuración que hace `setup.sh` quedan en `/var/backups/lilians-nginx/`. El sitio `/etc/nginx/sites-enabled/default` (puerto 80, `default_server`, `/var/www/html`) no interviene en el tráfico de este dominio.
+
 ### Copias de seguridad
 
 ```bash
