@@ -226,10 +226,19 @@ sed -e "s#/var/www/lilians#${APP_DIR}#g" -e "s#127.0.0.1:3001#127.0.0.1:${PORT}#
   "$SCRIPT_DIR/nginx/lilians-locations.conf" > "$Nginx_SNIPPET"
 chmod 644 "$Nginx_SNIPPET"
 
-TLS_CONF="$(grep -lE 'listen[[:space:]]+(\[::\]:)?443' /etc/nginx/sites-enabled/* 2>/dev/null | head -n1 || true)"
+TLS_CONF=""
+for candidate in /etc/nginx/sites-enabled/*; do
+  [ -f "$candidate" ] || continue
+  case "$candidate" in *.bak*) continue ;; esac
+  if grep -qE '^[[:space:]]*listen[[:space:]]+(\[::\]:)?443([[:space:]]|;)' "$candidate"; then
+    TLS_CONF="$(readlink -f "$candidate")"
+    break
+  fi
+done
 if [ -n "$TLS_CONF" ]; then
   log "Incluyendo /lilians en ${TLS_CONF} (sin tocar /odon ni /pisos)"
-  cp -a "$TLS_CONF" "${TLS_CONF}.bak.$(date +%Y%m%d%H%M%S)"
+  mkdir -p /var/backups/lilians-nginx
+  cp -a "$TLS_CONF" "/var/backups/lilians-nginx/$(basename "$TLS_CONF").$(date +%Y%m%d%H%M%S)"
   TLS_CONF="$TLS_CONF" BASE_PATH="$BASE_PATH" ROOT_REDIRECT="$ROOT_REDIRECT" python3 - <<'PY'
 import os, re
 path = os.environ['TLS_CONF']
@@ -241,10 +250,8 @@ if 'lilians-locations.conf' not in text:
     if match:
         text = text[:match.end()] + '\n' + include + text[match.end():]
     else:
-        for needle in ('listen 443', 'listen    443', 'listen [::]:443', 'listen     [::]:443'):
-            index = text.find(needle)
-            if index != -1:
-                break
+        listen_match = re.search(r'^[ \t]*listen[ \t]+(?:\[::\]:)?443\b', text, re.M)
+        index = listen_match.start() if listen_match else -1
         if index != -1:
             match = re.search(r'^[ \t]*server_name[^;]*;[ \t]*$', text[index:], re.M)
             if match:
@@ -260,7 +267,7 @@ if os.environ.get('ROOT_REDIRECT') == '1' and base:
     )
     if count == 0 and not re.search(r'location\s*=\s*/\s*\{', text):
         # No había location = /: se añade al primer server block que escuche en 443.
-        match = re.search(r'(server\s*\{[^}]*?listen[^;]*443[^;]*;[^}]*?server_name[^;]*;)', text, re.S)
+        match = re.search(r'(server\s*\{[^}]*?^[ \t]*listen[^;\n]*443[^;\n]*;[^}]*?^[ \t]*server_name[^;\n]*;)', text, re.S | re.M)
         if match:
             text = text[:match.end()] + f'\n    location = / {{\n        return 302 {base};\n    }}' + text[match.end():]
 open(path, 'w', encoding='utf-8', errors='surrogateescape').write(text)
