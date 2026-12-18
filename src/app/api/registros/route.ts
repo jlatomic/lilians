@@ -30,6 +30,11 @@ const intentos = new Map<string, number[]>()
 
 const permitir = (ip: string) => {
   const ahora = Date.now()
+  if (intentos.size > 5000) {
+    for (const [clave, fechas] of intentos) {
+      if (!fechas.some((fecha) => ahora - fecha < VENTANA)) intentos.delete(clave)
+    }
+  }
   const recientes = (intentos.get(ip) ?? []).filter((fecha) => ahora - fecha < VENTANA)
   if (recientes.length >= LIMITE) return false
   recientes.push(ahora)

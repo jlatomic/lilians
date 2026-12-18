@@ -1,5 +1,6 @@
 # Lilian's Artesanía — Next.js + Payload CMS
-# Servidor: Ubuntu 24.04 · nodo: Node.js >= 22 · nginx como proxy inverso · Postgres del sistema
+# Servidor: Ubuntu 24.04 · Node.js >= 22 (se instala en /opt/lilians-node) ·
+# nginx como proxy inverso en /lilians · Postgres del sistema
 
 [Unit]
 Description=Lilian's Artesania (Next.js + Payload)
@@ -13,11 +14,12 @@ Group=lilians
 WorkingDirectory=/var/www/lilians
 Environment=NODE_ENV=production
 Environment=PORT=3001
+Environment=NEXT_TELEMETRY_DISABLED=1
 Environment=NODE_OPTIONS=--no-deprecation
 EnvironmentFile=/var/www/lilians/.env
-# Ajusta PATH si usas nvm: sustituye por el directorio que devuelve `dirname $(dirname $(which node))`
-Environment=PATH=/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/env npm run start
+# Node 24 instalado por deploy/setup.sh (el Node del sistema puede ser 20)
+Environment=PATH=/opt/lilians-node/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/lilians-node/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3001
 Restart=always
 RestartSec=5
 # Límite de memoria para el proceso (ajustar según la máquina)

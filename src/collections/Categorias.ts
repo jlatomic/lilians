@@ -48,7 +48,7 @@ export const Categorias: CollectionConfig = {
       type: 'relationship',
       relationTo: 'categorias',
       label: 'Categoría padre',
-      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : {}),
+      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
       admin: {
         description: 'Déjala vacía para que sea una categoría principal (aparece en el submenú "Productos").',
       },

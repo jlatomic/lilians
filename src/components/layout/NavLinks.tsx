@@ -81,7 +81,7 @@ const NavLinks = ({ items, className = '', label = 'Menú principal' }: NavLinks
         )}
       </>
     )
-    if (external || item.newTab) {
+    if (external) {
       return (
         <a
           href={item.href}
@@ -94,7 +94,12 @@ const NavLinks = ({ items, className = '', label = 'Menú principal' }: NavLinks
       )
     }
     return (
-      <Link href={item.href} className={`navegacion-enlace${active ? ' activo' : ''}`}>
+      <Link
+        href={item.href}
+        className={`navegacion-enlace${active ? ' activo' : ''}`}
+        target={item.newTab ? '_blank' : undefined}
+        rel={item.newTab ? 'noopener noreferrer' : undefined}
+      >
         {content}
       </Link>
     )

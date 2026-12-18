@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { useCallback, useEffect, useState } from 'react'
+import { withBasePath } from '@/lib/base'
 
 export type Slide = { url: string; full: string; alt: string; href?: string | null; width?: number; height?: number }
 
@@ -62,21 +63,38 @@ const HeroSlider = ({ slides }: HeroSliderProps) => {
           <div className="flex">
             {slides.map((slide, index) => (
               <div key={index} className="min-w-0 flex-[0_0_100%]">
-                <button
-                  type="button"
-                  className="block w-full cursor-zoom-in"
-                  aria-label={`Ampliar imagen ${index + 1}`}
-                  onClick={() => setLightbox(index)}
-                >
-                  <img
-                    src={slide.url}
-                    alt={slide.alt}
-                    width={slide.width}
-                    height={slide.height}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                    className="aspect-[1.9/1] w-full object-cover"
-                  />
-                </button>
+                {slide.href ? (
+                  <a
+                    href={/^https?:\/\//.test(slide.href) ? slide.href : withBasePath(slide.href.startsWith('/') ? slide.href : `/${slide.href}`)}
+                    className="block w-full"
+                    aria-label={slide.alt || `Imagen ${index + 1}`}
+                  >
+                    <img
+                      src={slide.url}
+                      alt={slide.alt}
+                      width={slide.width}
+                      height={slide.height}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      className="aspect-[1.9/1] w-full object-cover"
+                    />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="block w-full cursor-zoom-in"
+                    aria-label={`Ampliar imagen ${index + 1}`}
+                    onClick={() => setLightbox(index)}
+                  >
+                    <img
+                      src={slide.url}
+                      alt={slide.alt}
+                      width={slide.width}
+                      height={slide.height}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      className="aspect-[1.9/1] w-full object-cover"
+                    />
+                  </button>
+                )}
               </div>
             ))}
           </div>

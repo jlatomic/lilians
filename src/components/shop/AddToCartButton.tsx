@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Check, ShoppingCart } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useCart } from '@/components/layout/CartProvider'
-import { finalPrice, isAgotado, parseOptions, productCardImage, type ProductLike } from '@/lib/shop'
+import { finalPrice, getProductPath, isAgotado, parseOptions, productCardImage, type ProductLike } from '@/lib/shop'
 
 type AddToCartButtonProps = {
   product: ProductLike
@@ -22,7 +22,7 @@ const AddToCartButton = ({ product, className = '' }: AddToCartButtonProps) => {
     }
   }, [added])
 
-  const href = `/productos/${product.slug}-p${product.idExterno}`
+  const href = getProductPath(product)
 
   if (parseOptions(product).length > 0 || isAgotado(product)) {
     return (

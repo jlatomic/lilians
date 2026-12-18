@@ -61,3 +61,6 @@ node_modules/
 /scripts/extract/out/about-gallery.json
 /scripts/extract/out/assets/fonts/*-source.css
 /scripts/extract/out/assets/img/
+# utilidades locales de desarrollo/despliegue
+/.tmp/
+/.tools/

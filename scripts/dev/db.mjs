@@ -15,6 +15,9 @@ const instance = new EmbeddedPostgres({
   user: 'postgres',
   password: 'postgres',
   port,
+  // UTF8 explícito: en Windows initdb usaría WIN1252 por defecto y los
+  // acentos y la "ñ" de los formularios no se podrían guardar.
+  initdbFlags: ['--encoding=UTF8', '--locale=C'],
   persistent: true,
   onError: console.error,
   onLog: () => {},

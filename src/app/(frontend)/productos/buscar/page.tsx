@@ -6,6 +6,7 @@ import Pagination from '@/components/shop/Pagination'
 import SortSelect from '@/components/shop/SortSelect'
 import { findProducts, PRODUCTS_PER_PAGE, SORT_OPTIONS, type ProductSort } from '@/lib/shopServer'
 import { getSiteSettings } from '@/lib/site'
+import { withBasePath } from '@/lib/base'
 
 export const metadata: Metadata = { title: 'Buscar productos' }
 
@@ -21,7 +22,7 @@ const ShopSearchPage = async ({ searchParams }: { searchParams: Promise<Record<s
     <>
       <ShopHero titulo="Buscar productos" imagen={settings.imagenTienda} />
       <div className="contenedor pb-20 pt-6">
-        <form action="/productos/buscar" role="search" className="mx-auto flex max-w-xl gap-2">
+        <form action={withBasePath('/productos/buscar')} role="search" className="mx-auto flex max-w-xl gap-2">
           <input
             type="search"
             name="q"

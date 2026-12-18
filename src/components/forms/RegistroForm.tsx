@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import { withBasePath } from '@/lib/base'
 
 export const CONSENTIMIENTO_DEFECTO =
   'Estoy de acuerdo en que estos datos se almacenen y procesen con el fin de establecer contacto. Soy consciente de que puedo revocar mi consentimiento en cualquier momento.*'
@@ -63,7 +64,7 @@ const RegistroForm = ({ tipo, textoLegal }: RegistroFormProps) => {
     }
     setStatus('sending')
     try {
-      const res = await fetch('/api/registros', {
+      const res = await fetch(withBasePath('/api/registros'), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ ...valores, origen: tipo, inicio: started, sitio: data.sitio ?? '' }),

@@ -76,82 +76,59 @@ scripts/extract/         scripts con los que se extrajo el contenido de la web o
 
 Flujo de compra: el carrito vive en el navegador del cliente; al tramitar el pedido se guarda en *Pedidos* y llega un aviso por correo. No hay pasarela de pago: el pedido es una solicitud que se confirma por correo o WhatsApp.
 
-## Despliegue en Ubuntu 24.04
+## Despliegue en Ubuntu 24.04 (nginx, subruta `/lilians`)
 
-Partimos de un servidor con Postgres, Node.js y nginx ya instalados y con otras webs conviviendo.
+En la máquina de producción conviven `/odon` (WordPress), `/pisos` (room-rental) y `/lilians` (esta aplicación). La aplicación se sirve con **nginx como proxy inverso** en la subruta `/lilians`, usando el `basePath` de Next.js y el server HTTPS de Tailscale que ya atiende el dominio `<equipo>.<tailnet>.ts.net`. La raíz `/` redirige a `/lilians` (aplicación por defecto).
 
-### 1. Base de datos
+`deploy/setup.sh` deja todo preparado y es idempotente: instala Node.js 24 aparte en `/opt/lilians-node` (el Node del sistema puede ser la versión 20), crea el usuario `lilians`, clona el repositorio en `/var/www/lilians`, crea el rol y la base de datos en PostgreSQL, genera `.env`, ejecuta migraciones, seed inicial, build, instala systemd, incluye las locations de nginx en el server HTTPS existente y recarga nginx. No toca `/odon` ni `/pisos`.
+
+### Primera instalación / actualización completa
 
 ```bash
-sudo -u postgres psql
-CREATE ROLE lilians LOGIN PASSWORD 'clave-larga';
-CREATE DATABASE lilians OWNER lilians;
-\q
+sudo SERVER_URL="https://<equipo>.<tailnet>.ts.net/lilians" \
+     SEED_ADMIN_EMAIL="admin@lilians.es" \
+     SEED_ADMIN_PASSWORD="UnaClaveLarga!" \
+     bash deploy/setup.sh
 ```
 
-### 2. Aplicación
+- `SERVER_URL` debe ser la URL pública **con** `/lilians` y sin barra final. Si se omite, se detecta el nombre de Tailscale.
+- `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` solo se usan la primera vez; el seed no borra contenido si ya hay páginas.
+- Si no se indican, no se crea el administrador inicial (se puede crear después en `/admin`).
+
+Valores que escribe en `/var/www/lilians/.env`:
+
+- `DATABASE_URL`: usuario/clave/base del rol `lilians` (se genera si no se pasa `DB_PASS`).
+- `DB_PUSH=false`: el esquema se gestiona con `npm run migrate`.
+- `PAYLOAD_SECRET`: `openssl rand -hex 24` si no existe.
+- `NEXT_PUBLIC_SERVER_URL`: URL pública con `/lilians`.
+- `NEXT_PUBLIC_BASE_PATH=/lilians`: prefijo de la app (lo usan Next.js y los enlaces/fetch/medios).
+- `PORT=3001` y `SMTP_*` / `EMAIL_AVISOS` para los avisos.
+
+### Actualizar una instalación ya desplegada
+
+Primero subir los cambios a GitHub (`git push origin main`) y después, en el servidor:
 
 ```bash
-sudo useradd --system --home /var/www/lilians --shell /usr/sbin/nologin lilians
-sudo mkdir -p /var/www/lilians && sudo chown lilians:lilians /var/www/lilians
-sudo -u lilians git clone <repositorio> /var/www/lilians
-cd /var/www/lilians
-sudo -u lilians cp .env.example .env
-sudo -u lilians nano .env
+cd /home/picaderos/projects/lilians
+git pull --ff-only
+sudo bash deploy/setup.sh          # o bien: bash /var/www/lilians/deploy/deploy.sh
 ```
 
-Valores importantes del `.env`:
+`deploy/deploy.sh` hace `git pull`, `npm ci`, migraciones, build, reinicio y comprobación HTTP. `setup.sh` además reinstala/actualiza la configuración de nginx y systemd. Después de actualizar el código del repo hay que ejecutar uno de los dos para recompilar la aplicación.
 
-- `DATABASE_URL`: usuario, clave y base de datos del paso 1.
-- `DB_PUSH=false` (el esquema se crea con migraciones).
-- `PAYLOAD_SECRET`: `openssl rand -hex 24`.
-- `NEXT_PUBLIC_SERVER_URL`: URL pública sin barra final (con Funnel, `https://<equipo>.<tailnet>.ts.net`).
-- `SMTP_*` y `EMAIL_AVISOS`: avisos de pedidos y registros.
+### Servicio y nginx
 
-```bash
-sudo -u lilians npm ci
-sudo -u lilians npm run migrate      # crea el esquema (migración inicial)
-sudo -u lilians SEED_ADMIN_EMAIL=... SEED_ADMIN_PASSWORD=... npm run seed   # solo la primera vez
-sudo -u lilians npm run build
-```
+- La app escucha en `127.0.0.1:3001`; systemd la arranca con Node 24 (`/opt/lilians-node/bin/node node_modules/next/dist/bin/next start`).
+- `deploy/nginx/lilians-locations.conf` se instala en `/etc/nginx/snippets/lilians-locations.conf` y se incluye en el server HTTPS existente (el de Tailscale). Sirve `/lilians/media/`, `/lilians/_next/static/`, `/lilians/fonts/` y pasa el resto a `127.0.0.1:3001` conservando el prefijo `/lilians`.
+- nginx sirve además `/fonts/` en la raíz porque `fonts.css` referencia las fuentes con ruta absoluta `/fonts/...`.
+- La raíz `/` del server HTTPS se cambia a `return 302 /lilians;`; `/odon` y `/pisos` no se modifican.
+- Si el servidor no tuviera ya un server HTTPS, `setup.sh` instala `deploy/nginx/lilians.conf` como server block propio.
+- Comprobación: `sudo nginx -t && sudo systemctl reload nginx` y `journalctl -u lilians -f`.
+- `https://<equipo>.<tailnet>.ts.net/lilians` y `https://<equipo>.<tailnet>.ts.net/lilians/admin`.
 
-### 3. Servicio systemd
+### Copias de seguridad
 
 ```bash
-sudo cp deploy/lilians.service /etc/systemd/system/lilians.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now lilians
-journalctl -u lilians -f
-```
-
-La app escucha en `127.0.0.1:3001` (variable `PORT`). Si Node está instalado con nvm, ajusta la línea `Environment=PATH` del `.service`.
-
-### 4. nginx
-
-```bash
-sudo cp deploy/nginx/funnel.conf /etc/nginx/conf.d/funnel.conf
-sudo cp deploy/nginx/lilians.conf /etc/nginx/sites-available/lilians.conf
-sudo nano /etc/nginx/sites-available/lilians.conf   # server_name con tu hostname
-sudo ln -s /etc/nginx/sites-available/lilians.conf /etc/nginx/sites-enabled/
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-Es un `server` block independiente: no modifica la configuración de la web WordPress ni de otras apps. nginx sirve directamente `/media/` (imágenes subidas), `/_next/static/` y las fuentes; el resto pasa al puerto 3001.
-
-### 5. Publicar con Tailscale Funnel
-
-```bash
-tailscale funnel --bg 80
-```
-
-Tailscale termina TLS y reenvía al nginx local. El nombre público es el del equipo (`<equipo>.<tailnet>.ts.net`); debe coincidir con `server_name` y con `NEXT_PUBLIC_SERVER_URL`. El fichero `funnel.conf` respeta la cabecera `X-Forwarded-Proto` para que las cookies de sesión sean seguras.
-
-> Funnel solo sirve en el dominio `ts.net` y no tiene SLA. Si en el futuro necesitas `www.lilians.es`, opciones: un VPS público con nginx/Caddy que reenvíe por la tailnet, o Cloudflare Tunnel (admite dominios propios). La aplicación no cambia: solo `NEXT_PUBLIC_SERVER_URL` y `server_name`.
-
-### 6. Actualizaciones y copias
-
-```bash
-bash deploy/deploy.sh       # git pull, npm ci, migrate, build, restart
 sudo bash deploy/backup.sh  # volcado de Postgres + imágenes en /var/backups/lilians
 ```
 

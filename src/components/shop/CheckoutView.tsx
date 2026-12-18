@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
 import { useCart } from '@/components/layout/CartProvider'
 import { formatPrice } from '@/lib/shop'
+import { withBasePath } from '@/lib/base'
 
 type Values = Record<string, string>
 
@@ -25,7 +26,7 @@ const CheckoutView = () => {
     if (Object.keys(next).length) return
     setStatus('sending')
     try {
-      const res = await fetch('/api/pedidos', {
+      const res = await fetch(withBasePath('/api/pedidos'), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({

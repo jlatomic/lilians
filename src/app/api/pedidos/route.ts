@@ -40,6 +40,11 @@ const intentos = new Map<string, number[]>()
 
 const permitir = (ip: string) => {
   const ahora = Date.now()
+  if (intentos.size > 5000) {
+    for (const [clave, fechas] of intentos) {
+      if (!fechas.some((fecha) => ahora - fecha < VENTANA)) intentos.delete(clave)
+    }
+  }
   const recientes = (intentos.get(ip) ?? []).filter((fecha) => ahora - fecha < VENTANA)
   if (recientes.length >= LIMITE) return false
   recientes.push(ahora)
@@ -59,7 +64,11 @@ export const POST = async (request: NextRequest) => {
   const data = parsed.data
   if (data.sitio) return NextResponse.json({ ok: true, numero: 'gracias' })
 
-  const ip = (request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'local').trim()
+  const ip = (
+    request.headers.get('x-forwarded-for')?.split(',')[0] ??
+    request.headers.get('x-real-ip') ??
+    'local'
+  ).trim()
   if (!permitir(ip)) return NextResponse.json({ ok: false, error: 'Demasiados intentos' }, { status: 429 })
 
   try {
@@ -68,14 +77,22 @@ export const POST = async (request: NextRequest) => {
     let total = 0
 
     for (const item of data.articulos) {
-      const producto = await payload.findByID({
-        collection: 'productos',
-        id: item.productoId,
-        depth: 0,
-        overrideAccess: false,
-      })
+      const producto = await payload
+        .findByID({
+          collection: 'productos',
+          id: item.productoId,
+          depth: 0,
+          overrideAccess: false,
+        })
+        .catch(() => null)
+      if (!producto) {
+        return NextResponse.json({ ok: false, error: 'Uno de los productos ya no está disponible' }, { status: 400 })
+      }
       const precioBase = finalPrice(producto)
       const opciones = parseOptions(producto)
+      if (item.seleccion.some((indice, posicion) => indice >= (opciones[posicion]?.valores.length ?? 0))) {
+        return NextResponse.json({ ok: false, error: `Opción no válida para ${producto.nombre}` }, { status: 400 })
+      }
       const suplemento = opciones.reduce(
         (sum, opcion, index) => sum + (opcion.valores[item.seleccion[index] ?? 0]?.modificador ?? 0),
         0,

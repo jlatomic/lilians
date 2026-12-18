@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { getSiteSettings } from '@/lib/site'
 import { mediaUrl } from '@/lib/media'
+import { withBasePath } from '@/lib/base'
 import { CartProvider } from '@/components/layout/CartProvider'
 import CookieConsent from '@/components/layout/CookieConsent'
 import Footer from '@/components/layout/Footer'
@@ -14,7 +15,7 @@ const DEFAULT_DESCRIPTION =
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100'
   return {
     metadataBase: new URL(serverURL),
     title: {
@@ -24,10 +25,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: settings.descripcionSeo || DEFAULT_DESCRIPTION,
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: 'any' },
-        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { url: withBasePath('/favicon.ico'), sizes: 'any' },
+        { url: withBasePath('/icon-192.png'), sizes: '192x192', type: 'image/png' },
       ],
-      apple: '/apple-touch-icon.png',
+      apple: withBasePath('/apple-touch-icon.png'),
     },
     robots: { index: true, follow: true, 'max-image-preview': 'large' },
     openGraph: {

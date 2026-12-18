@@ -22,6 +22,14 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || ''
+const serverOrigin = (() => {
+  try {
+    return new URL(serverURL).origin
+  } catch {
+    return ''
+  }
+})()
+const allowedOrigins = Array.from(new Set([serverURL, serverOrigin].filter(Boolean)))
 
 type EmailTransport = ReturnType<EmailAdapter>
 type EmailMessage = Parameters<EmailTransport['sendEmail']>[0]
@@ -72,8 +80,8 @@ export default buildConfig({
   sharp,
   plugins: [],
   serverURL,
-  cors: [serverURL].filter(Boolean),
-  csrf: [serverURL].filter(Boolean),
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   email: () => smtpTransport,
   i18n: {
     fallbackLanguage: 'es',

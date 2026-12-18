@@ -16,6 +16,8 @@ export default defineConfig([
   globalIgnores([
     '.next/**',
     'node_modules/**',
+    '.tmp/**',
+    '.tools/**',
     'media/**',
     'seed-assets/**',
     'scripts/**',

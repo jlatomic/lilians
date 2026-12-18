@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Search, User } from 'lucide-react'
 import { mediaAlt, mediaUrl } from '@/lib/media'
+import { withBasePath } from '@/lib/base'
 import { getNavTree } from '@/lib/navigation'
 import { getSiteSettings } from '@/lib/site'
 import CartIndicator from './CartIndicator'
@@ -8,7 +9,7 @@ import MobileMenu from './MobileMenu'
 import NavLinks from './NavLinks'
 
 const SearchForm = () => (
-  <form className="buscador" action="/productos/buscar" role="search">
+  <form className="buscador" action={withBasePath('/productos/buscar')} role="search">
     <input type="search" name="q" placeholder="Buscar productos" aria-label="Buscar productos" />
     <button type="submit" aria-label="Buscar">
       <Search size={20} strokeWidth={1.75} />

@@ -66,7 +66,7 @@ export const Menu: CollectionConfig = {
       type: 'relationship',
       relationTo: 'menu',
       label: 'Elemento padre',
-      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : {}),
+      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : true),
       admin: {
         description: 'Déjalo vacío para mostrarlo en el nivel superior.',
       },

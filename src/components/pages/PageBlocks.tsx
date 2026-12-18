@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Config } from '@/payload-types'
 import { isMedia, mediaUrl } from '@/lib/media'
+import { withBasePath } from '@/lib/base'
 import Gallery, { type GalleryImage } from '@/components/gallery/Gallery'
 import RegistroForm from '@/components/forms/RegistroForm'
 
@@ -102,7 +103,8 @@ const Imagen = ({ block }: { block: Extract<PageBlocksProps['bloques'][number], 
   const url = mediaUrl(block.image, 'gallery')
   if (!url) return null
   const external = /^https?:\/\//.test(block.enlace ?? '')
-  const href = getHref(block.enlace)
+  const rawHref = getHref(block.enlace)
+  const href = external ? rawHref : withBasePath(rawHref.startsWith('/') ? rawHref : `/${rawHref}`)
   return (
     <div className="contenedor pb-16">
       {external || block.nuevaPestana ? (

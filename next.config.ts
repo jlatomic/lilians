@@ -6,7 +6,10 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/+$/, '')
+
 const nextConfig: NextConfig = {
+  basePath: basePath || '',
   images: {
     localPatterns: [
       {

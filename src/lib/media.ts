@@ -1,4 +1,5 @@
 import type { Media } from '@/payload-types'
+import { withBasePath } from './base'
 
 export type MediaSize = keyof NonNullable<Media['sizes']>
 
@@ -11,7 +12,7 @@ export const isMedia = (value: unknown): value is Media =>
 export const mediaUrl = (media: MediaLike, size?: MediaSize): string | null => {
   if (!isMedia(media)) return null
   const sized = size ? media.sizes?.[size] : undefined
-  return `/media/${sized?.filename ?? media.filename}`
+  return withBasePath(`/media/${sized?.filename ?? media.filename}`)
 }
 
 export const mediaAlt = (media: MediaLike, fallback = ''): string => (isMedia(media) ? media.alt || fallback : fallback)

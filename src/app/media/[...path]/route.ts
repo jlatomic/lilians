@@ -18,7 +18,7 @@ export const GET = async (_request: Request, { params }: { params: Promise<{ pat
   const { path: segments } = await params
   const safe = segments.filter((segment) => segment && segment !== '..' && !segment.includes('\\') && !segment.includes('\0'))
   const file = path.join(MEDIA_DIR, ...safe)
-  if (!file.startsWith(MEDIA_DIR) || !existsSync(file) || !statSync(file).isFile()) {
+  if (!file.startsWith(`${MEDIA_DIR}${path.sep}`) || !existsSync(file) || !statSync(file).isFile()) {
     return new NextResponse('No encontrada', { status: 404 })
   }
   const body = Readable.toWeb(createReadStream(file)) as ReadableStream
