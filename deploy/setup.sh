@@ -178,7 +178,8 @@ set_env PORT "$PORT"
 if [ -z "$(get_env EMAIL_AVISOS)" ]; then set_env EMAIL_AVISOS "info@lilians.es"; fi
 chown "${APP_USER}:${APP_USER}" "$ENV_FILE"
 chmod 600 "$ENV_FILE"
-chmod 700 "$APP_DIR"
+# nginx (www-data) debe poder atravesar el directorio para servir media/ y .next/static/
+chmod 755 "$APP_DIR"
 log "Configuración lista: $SERVER_URL (basePath $BASE_PATH, puerto $PORT)"
 
 # ---------- Dependencias, migraciones, seed y build ----------
