@@ -5,7 +5,7 @@ import { getPayloadClient } from './payload'
 export type SiteSettings = Config['globals']['ajustes']
 export type HomeContent = Config['globals']['inicio']
 
-export const DEFAULT_SETTINGS: SiteSettings = {
+export const DEFAULT_SETTINGS: Partial<SiteSettings> = {
   nombreSitio: "Lilian's Artesanía",
   pieTexto1: "Lilian's Artesanía    WhatsApp: +34 722 500 927",
   pieTexto2: 'eMail: info@lilians.es',

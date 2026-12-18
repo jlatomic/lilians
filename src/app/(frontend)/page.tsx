@@ -19,12 +19,19 @@ const HomePage = async () => {
   const [home, settings] = await Promise.all([getHomeContent(), getSiteSettings()])
 
   const slides: Slide[] = (home.galeria ?? [])
-    .map((item) => {
+    .map((item): Slide | null => {
       const url = mediaUrl(item.image, 'slider')
       const full = mediaUrl(item.image, 'large')
       const size = mediaSize(item.image, 'slider')
       if (!url || !full) return null
-      return { url, full, alt: item.alt || mediaAlt(item.image, settings.nombreSitio), href: item.enlace, width: size?.width, height: size?.height }
+      return {
+        url,
+        full,
+        alt: item.alt || mediaAlt(item.image, settings.nombreSitio),
+        href: item.enlace,
+        width: size?.width,
+        height: size?.height,
+      }
     })
     .filter((slide): slide is Slide => slide !== null)
 
@@ -47,7 +54,7 @@ const HomePage = async () => {
           {home.titular && <h1>{home.titular}</h1>}
           {(home.tarjetas ?? []).length > 0 && (
             <div className="mt-16 grid gap-x-10 gap-y-12 md:grid-cols-2">
-              {home.tarjetas.map((card, index) => {
+              {(home.tarjetas ?? []).map((card, index) => {
                 const href = getHref(card.enlace)
                 const url = mediaUrl(card.image, 'card')
                 const size = mediaSize(card.image, 'card')

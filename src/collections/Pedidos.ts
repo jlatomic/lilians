@@ -9,7 +9,6 @@ export const Pedidos: CollectionConfig = {
     useAsTitle: 'numero',
     group: 'Tienda',
     defaultColumns: ['numero', 'nombre', 'total', 'estado', 'createdAt'],
-    defaultSort: '-createdAt',
     description: 'Solicitudes de pedido realizadas desde la tienda.',
   },
   access: {

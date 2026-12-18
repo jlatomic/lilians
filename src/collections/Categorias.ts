@@ -8,7 +8,6 @@ export const Categorias: CollectionConfig = {
     useAsTitle: 'nombre',
     group: 'Tienda',
     defaultColumns: ['nombre', 'slug', 'publicada', 'mostrarEnMenu', 'orden'],
-    defaultSort: 'orden',
   },
   access: {
     read: ({ req }) => (req.user ? true : { publicada: { equals: true } }),
@@ -49,9 +48,9 @@ export const Categorias: CollectionConfig = {
       type: 'relationship',
       relationTo: 'categorias',
       label: 'Categoría padre',
+      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : {}),
       admin: {
         description: 'Déjala vacía para que sea una categoría principal (aparece en el submenú "Productos").',
-        filterOptions: ({ id }) => ({ id: { not_equals: id } }),
       },
     },
     {

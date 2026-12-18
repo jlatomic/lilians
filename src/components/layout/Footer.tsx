@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { getNavTree } from '@/lib/navigation'
 import { getSiteSettings } from '@/lib/site'
 import { mediaUrl } from '@/lib/media'

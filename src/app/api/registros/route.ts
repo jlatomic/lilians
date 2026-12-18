@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { z } from 'zod'
-import { escapeHtml, sendNotification } from '@/lib/email'
+import { escapeHtml, notificationRecipient, sendNotification } from '@/lib/email'
 import { getPayloadClient } from '@/lib/payload'
 
 const texto = z.string().trim().max(300)
@@ -62,6 +62,7 @@ export const POST = async (request: NextRequest) => {
     return NextResponse.json({ ok: false, error: 'Demasiados intentos' }, { status: 429 })
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { sitio: _sitio, inicio: _inicio, ...registro } = data
   try {
     const payload = await getPayloadClient()
@@ -71,7 +72,7 @@ export const POST = async (request: NextRequest) => {
     return NextResponse.json({ ok: false, error: 'No se pudo guardar' }, { status: 500 })
   }
 
-  const destino = process.env.EMAIL_AVISOS || process.env.SMTP_USER || ''
+  const destino = notificationRecipient()
   if (destino) {
     const filas = Object.entries(registro)
       .map(([campo, valor]) => `<tr><td style="padding:4px 8px;color:#666">${escapeHtml(campo)}</td><td style="padding:4px 8px">${escapeHtml(valor)}</td></tr>`)

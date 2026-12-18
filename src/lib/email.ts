@@ -17,8 +17,13 @@ export const createTransport = (): MailTransport => {
   return cached
 }
 
-export const emailFrom = (serverURL?: string): string =>
-  process.env.SMTP_FROM ?? `"Lilian's Artesanía" <no-reply@${serverURL ? new URL(serverURL).hostname : 'localhost'}>`
+export const emailFromName = (): string => process.env.SMTP_FROM_NAME ?? "Lilian's Artesanía"
+
+export const emailFromAddress = (): string =>
+  process.env.SMTP_FROM_ADDRESS ??
+  `no-reply@${process.env.NEXT_PUBLIC_SERVER_URL ? new URL(process.env.NEXT_PUBLIC_SERVER_URL).hostname : 'localhost'}`
+
+export const emailFrom = (): string => process.env.SMTP_FROM ?? `"${emailFromName()}" <${emailFromAddress()}>`
 
 export type NotificationMail = {
   to: string
@@ -28,11 +33,14 @@ export type NotificationMail = {
   replyTo?: string
 }
 
+/** Destinatario de los avisos de la web (registros y pedidos). */
+export const notificationRecipient = (): string => process.env.EMAIL_AVISOS ?? process.env.SMTP_USER ?? ''
+
 export const sendNotification = async (mail: NotificationMail): Promise<boolean> => {
   if (!isEmailConfigured() || !mail.to) return false
   try {
     await createTransport().sendMail({
-      from: emailFrom(process.env.NEXT_PUBLIC_SERVER_URL),
+      from: emailFrom(),
       to: mail.to,
       replyTo: mail.replyTo,
       subject: mail.subject,

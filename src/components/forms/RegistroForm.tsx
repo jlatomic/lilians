@@ -32,7 +32,6 @@ type RegistroFormProps = { tipo: 'profesionales' | 'promocion'; textoLegal?: str
 type Values = Record<string, string | boolean>
 
 const RegistroForm = ({ tipo, textoLegal }: RegistroFormProps) => {
-  const [values, setValues] = useState<Values>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
   const [started] = useState(() => Date.now())
@@ -53,9 +52,10 @@ const RegistroForm = ({ tipo, textoLegal }: RegistroFormProps) => {
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
-    const data: Values = Object.fromEntries(new FormData(form).entries())
-    data.consentimiento = form.querySelector<HTMLInputElement>('input[name="consentimiento"]')?.checked ?? false
-    const next = validate(data)
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>
+    const valores: Values = { ...data }
+    valores.consentimiento = form.querySelector<HTMLInputElement>('input[name="consentimiento"]')?.checked ?? false
+    const next = validate(valores)
     setErrors(next)
     if (Object.keys(next).length) {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
@@ -66,7 +66,7 @@ const RegistroForm = ({ tipo, textoLegal }: RegistroFormProps) => {
       const res = await fetch('/api/registros', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...data, origen: tipo, inicio: started, sitio: (data.sitio as string) ?? '' }),
+        body: JSON.stringify({ ...valores, origen: tipo, inicio: started, sitio: data.sitio ?? '' }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       setStatus('ok')
@@ -116,10 +116,7 @@ const RegistroForm = ({ tipo, textoLegal }: RegistroFormProps) => {
 
       <div className="campo-checkbox">
         <input id={`${tipo}-consentimiento`} name="consentimiento" type="checkbox" aria-describedby={errors.consentimiento ? `${tipo}-consentimiento-error` : undefined} />
-        <label htmlFor={`${tipo}-consentimiento`}>
-          {textoLegal?.trim() || CONSENTIMIENTO_DEFECTO}
-          <span className="campo-obligatorio">*</span>
-        </label>
+        <label htmlFor={`${tipo}-consentimiento`}>{textoLegal?.trim() || CONSENTIMIENTO_DEFECTO}</label>
       </div>
       {errors.consentimiento && (
         <span id={`${tipo}-consentimiento-error`} className="campo-error" role="alert">

@@ -131,7 +131,10 @@ const legal = (slug, titulo) => {
 
 const aboutSections = pages['sobre-nosotros'].sections.slice(1, -1)
 const aboutText = cleanText(aboutSections[1].html)
-aboutText.html = aboutText.html.replace(/(<h[1-6]>)(<br>\s*)+/g, '$1').replace(/<br>\s*<\/(h[1-6]|p)>/g, '</$1>')
+aboutText.html = aboutText.html
+  .replace(/(<h[1-6]>)(<br>\s*)+/g, '$1')
+  .replace(/<br>\s*<\/(h[1-6]|p)>/g, '</$1>')
+  .replace(/^<h[1-6]>[^<]*<\/h[1-6]>\n?/, '')
 const aboutGalleryCaptions = [
   'Feria de Novias',
   'Feria de Novias',
@@ -169,8 +172,9 @@ content.paginas = [
       {
         blockType: 'dosColumnas',
         image: 'fondo-seccion-about.png',
-        alt: 'Revista especializada con una mantilla de Lilians',
+        alt: 'Mantilla bordada a mano presentada en revista',
         titulo: 'Sobre Nosotros',
+        fuente: 'serif',
         html: aboutText.html,
         fondo: '#e9e3dd',
       },

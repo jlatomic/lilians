@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Config } from '@/payload-types'
 import { isMedia, mediaUrl } from '@/lib/media'
@@ -16,8 +17,8 @@ const Curva = ({ color = '#fef9fa' }: { color?: string }) => (
   </svg>
 )
 
-const RichTextBlock = ({ data, className = '' }: { data: Record<string, unknown> | null | undefined; className?: string }) =>
-  data ? <RichText data={data} className={`texto-rico ${className}`} /> : null
+const RichTextBlock = ({ data, className = '' }: { data: unknown; className?: string }) =>
+  data ? <RichText data={data as ComponentProps<typeof RichText>['data']} className={`texto-rico ${className}`} /> : null
 
 const Hero = ({ block }: { block: Extract<PageBlocksProps['bloques'][number], { blockType: 'hero' }> }) => {
   const image = mediaUrl(block.image, 'large')
@@ -63,18 +64,18 @@ const Titulo = ({ block }: { block: Extract<PageBlocksProps['bloques'][number], 
 }
 
 const DosColumnas = ({ block }: { block: Extract<PageBlocksProps['bloques'][number], { blockType: 'dosColumnas' }> }) => {
-  const image = mediaUrl(block.image, 'gallery')
+  const image = mediaUrl(block.image, 'large')
   return (
-    <section style={{ backgroundColor: block.fondo || '#e9e3dd' }}>
-      <div className="grid md:grid-cols-[37%_1fr]">
-        <div
-          className="min-h-[360px] bg-cover bg-center md:min-h-full"
-          style={{ backgroundImage: image ? `url('${image}')` : undefined }}
-          role="img"
-          aria-label={isMedia(block.image) ? block.image.alt : (block.alt ?? '')}
-        />
-        <div className="px-6 py-12 md:px-14 md:py-20">
-          {block.titulo && <h2 className="mb-6">{block.titulo}</h2>}
+    <section
+      className="dos-columnas"
+      style={{ backgroundColor: block.fondo || '#e9e3dd', backgroundImage: image ? `url('${image}')` : undefined }}
+    >
+      {image && (
+        <img src={mediaUrl(block.image, 'gallery') ?? image} alt={block.alt ?? ''} className="dos-columnas-imagen" />
+      )}
+      <div className="contenedor">
+        <div className="dos-columnas-texto">
+          {block.titulo && <h2 className={block.fuente === 'serif' ? 'titulo-serif' : undefined}>{block.titulo}</h2>}
           <RichTextBlock data={block.contenido} />
         </div>
       </div>
@@ -83,14 +84,13 @@ const DosColumnas = ({ block }: { block: Extract<PageBlocksProps['bloques'][numb
 }
 
 const Galeria = ({ block }: { block: Extract<PageBlocksProps['bloques'][number], { blockType: 'galeria' }> }) => {
-  const images: GalleryImage[] = block.imagenes
-    .map((item) => {
-      const url = mediaUrl(item.image, 'gallery')
-      const full = mediaUrl(item.image, 'large')
-      if (!url || !full) return null
-      return { url, full, alt: item.alt || (isMedia(item.image) ? item.image.alt : ''), pie: item.pie }
-    })
-    .filter((item): item is GalleryImage => item !== null)
+  const images: GalleryImage[] = []
+  for (const item of block.imagenes) {
+    const url = mediaUrl(item.image, 'gallery')
+    const full = mediaUrl(item.image, 'large')
+    if (!url || !full) continue
+    images.push({ url, full, alt: item.alt || (isMedia(item.image) ? item.image.alt : ''), pie: item.pie ?? undefined })
+  }
   return (
     <div className="contenedor pb-16 pt-8">
       <Gallery images={images} perView={Number(block.porVista ?? '3')} />

@@ -28,9 +28,9 @@ for (const vp of VIEWPORTS) {
   for (const [name, path] of PAGES) {
     const page = await context.newPage()
     try {
-      await page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 120000 })
-      await page.waitForTimeout(1200)
-      await page.screenshot({ path: `${OUT}${name}-${vp.name}.png`, fullPage: true })
+      await page.goto(BASE + path, { waitUntil: 'load', timeout: 120000 })
+      await page.waitForTimeout(3000)
+      await page.screenshot({ path: `${OUT}${name}-${vp.name}${process.env.TAG ? '-' + process.env.TAG : ''}.png`, fullPage: true })
       console.log('shot', name, vp.name)
     } catch (error) {
       console.log('ERR', name, vp.name, error.message)

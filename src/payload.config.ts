@@ -16,30 +16,32 @@ import { Pedidos } from './collections/Pedidos'
 import { Productos } from './collections/Productos'
 import { RegistrosProfesionales } from './collections/RegistrosProfesionales'
 import { Users } from './collections/Users'
-import { createTransport, emailFrom } from './lib/email'
+import { createTransport, emailFrom, emailFromAddress, emailFromName } from './lib/email'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || ''
 
-const smtpAdapter: EmailAdapter = async ({ payload }) => {
-  const transport = createTransport()
-  return {
-    name: 'smtp',
-    sendEmail: async (message) => {
-      const info = await transport.sendMail({
-        from: emailFrom(payload.config.serverURL),
-        to: message.to,
-        cc: message.cc,
-        bcc: message.bcc,
-        subject: message.subject,
-        text: message.text,
-        html: message.html,
-      })
-      return info
-    },
-  }
+type EmailTransport = ReturnType<EmailAdapter>
+type EmailMessage = Parameters<EmailTransport['sendEmail']>[0]
+
+const smtpTransport: EmailTransport = {
+  name: 'smtp',
+  defaultFromAddress: emailFromAddress(),
+  defaultFromName: emailFromName(),
+  sendEmail: async (message: EmailMessage) => {
+    const info = await createTransport().sendMail({
+      from: message.from ?? emailFrom(),
+      to: message.to,
+      cc: message.cc,
+      bcc: message.bcc,
+      subject: message.subject,
+      text: message.text,
+      html: message.html,
+    })
+    return info
+  },
 }
 
 export default buildConfig({
@@ -72,7 +74,7 @@ export default buildConfig({
   serverURL,
   cors: [serverURL].filter(Boolean),
   csrf: [serverURL].filter(Boolean),
-  email: smtpAdapter,
+  email: () => smtpTransport,
   i18n: {
     fallbackLanguage: 'es',
   },

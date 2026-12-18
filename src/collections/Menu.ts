@@ -7,7 +7,6 @@ export const Menu: CollectionConfig = {
     useAsTitle: 'etiqueta',
     group: 'Navegación',
     defaultColumns: ['etiqueta', 'padre', 'tipo', 'orden', 'visible'],
-    defaultSort: 'orden',
     description:
       'Construye el menú de la cabecera y del pie. Asigna un "Elemento padre" para crear submenús (hasta 2 niveles).',
   },
@@ -57,19 +56,19 @@ export const Menu: CollectionConfig = {
       name: 'url',
       type: 'text',
       label: 'URL',
-      admin: {
-        condition: (_data, siblingData) => siblingData?.tipo === 'url',
-        placeholder: '/ruta  o  https://...',
-      },
+        admin: {
+          condition: (_data, siblingData) => siblingData?.tipo === 'url',
+          placeholder: '/ruta  o  https://...',
+        },
     },
     {
       name: 'padre',
       type: 'relationship',
       relationTo: 'menu',
       label: 'Elemento padre',
+      filterOptions: ({ id }) => (id ? { id: { not_equals: id } } : {}),
       admin: {
         description: 'Déjalo vacío para mostrarlo en el nivel superior.',
-        filterOptions: ({ id }) => ({ id: { not_equals: id } }),
       },
     },
     {

@@ -20,7 +20,7 @@ const HeroSlider = ({ slides }: HeroSliderProps) => {
     const onSelect = () => {
       const index = embla.selectedScrollSnap()
       setSelected(index)
-      if (thumbs.clickAllowed() && thumbs.selectedScrollSnap() !== index) thumbs.scrollTo(index)
+      if (thumbs.selectedScrollSnap() !== index) thumbs.scrollTo(index)
     }
     embla.on('select', onSelect)
     onSelect()

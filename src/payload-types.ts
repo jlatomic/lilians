@@ -223,6 +223,7 @@ export interface Pagina {
             image: number | Media;
             alt?: string | null;
             titulo?: string | null;
+            fuente?: ('sans' | 'serif') | null;
             contenido?: {
               root: {
                 type: string;
@@ -739,6 +740,7 @@ export interface PaginasSelect<T extends boolean = true> {
               image?: T;
               alt?: T;
               titulo?: T;
+              fuente?: T;
               contenido?: T;
               fondo?: T;
               id?: T;

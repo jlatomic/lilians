@@ -73,17 +73,28 @@ const block = (type: string, children: LexicalNode[], extra: Record<string, unkn
   ...extra,
 })
 
+export type LexicalValue = {
+  root: {
+    type: string
+    children: { type: string; version: number; [key: string]: unknown }[]
+    direction: 'ltr' | 'rtl' | null
+    format: '' | 'left' | 'start' | 'center' | 'right' | 'end' | 'justify'
+    indent: number
+    version: number
+  }
+  [key: string]: unknown
+}
+
 /**
  * Convierte HTML sencillo (p, div, h1-h6, br, strong, em, u, s, a, ul, ol, li) al formato JSON de Lexical.
  */
-export const htmlToLexical = (html: string): Record<string, unknown> => {
+export const htmlToLexical = (html: string): LexicalValue => {
   const root: LexicalNode[] = []
   let list: { listType: 'bullet' | 'number'; tag: 'ul' | 'ol'; items: LexicalNode[] } | null = null
   let current: LexicalNode[] = []
   let inline: InlineNode[] = []
   let link: InlineNode['link']
   let format = 0
-  let headingTag = 'h2'
 
   const flushInline = () => {
     for (const node of inline) current.push(...wrapInline(node))
@@ -183,7 +194,6 @@ export const htmlToLexical = (html: string): Record<string, unknown> => {
       case 'h5':
       case 'h6':
         flushBlock('paragraph')
-        headingTag = tag
         break
       case 'ul':
       case 'ol':
@@ -219,5 +229,14 @@ export const htmlToLexical = (html: string): Record<string, unknown> => {
   flushInline()
   if (current.length) root.push(block('paragraph', current))
 
-  return { root: { type: 'root', format: '', indent: 0, version: 1, direction: null, children: root } }
+  return {
+    root: {
+      type: 'root',
+      format: '',
+      indent: 0,
+      version: 1,
+      direction: null,
+      children: root as LexicalValue['root']['children'],
+    },
+  }
 }

@@ -8,7 +8,6 @@ export const Productos: CollectionConfig = {
     useAsTitle: 'nombre',
     group: 'Tienda',
     defaultColumns: ['imagenPrincipal', 'nombre', 'precio', 'precioOferta', 'categorias', 'publicado'],
-    defaultSort: '-createdAt',
   },
   access: {
     read: ({ req }) => (req.user ? true : { publicado: { equals: true } }),

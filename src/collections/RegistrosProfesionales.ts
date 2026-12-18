@@ -9,7 +9,6 @@ export const RegistrosProfesionales: CollectionConfig = {
     useAsTitle: 'nombreNegocio',
     group: 'Mensajes',
     defaultColumns: ['nombreNegocio', 'personaContacto', 'email', 'telefono', 'origen', 'createdAt'],
-    defaultSort: '-createdAt',
     description: 'Envíos del formulario de registro para profesionales.',
   },
   access: {

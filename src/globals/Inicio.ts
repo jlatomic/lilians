@@ -23,7 +23,7 @@ export const Inicio: GlobalConfig = {
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Imagen' },
         { name: 'alt', type: 'text', label: 'Texto alternativo' },
-        { name: 'enlace', type: 'text', label: 'Enlace al hacer clic', placeholder: '/ruta  o  https://...' },
+        { name: 'enlace', type: 'text', label: 'Enlace al hacer clic', admin: { placeholder: '/ruta  o  https://...' } },
       ],
     },
     {
@@ -34,7 +34,7 @@ export const Inicio: GlobalConfig = {
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Imagen' },
         { name: 'titulo', type: 'text', required: true, label: 'Título del botón' },
-        { name: 'enlace', type: 'text', required: true, label: 'Enlace', placeholder: '/productos/...' },
+        { name: 'enlace', type: 'text', required: true, label: 'Enlace', admin: { placeholder: '/productos/...' } },
         { name: 'alt', type: 'text', label: 'Texto alternativo' },
       ],
     },

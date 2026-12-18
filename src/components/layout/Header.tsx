@@ -39,7 +39,7 @@ const Header = async () => {
         accountUrl={settings.urlCuenta}
       />
 
-      <div className="cabecera-movil flex justify-center gap-1 px-4 pb-2">
+      <div className="cabecera-movil">
         <CartIndicator />
         {showSearch && (
           <Link href="/productos/buscar" className="icono-cabecera" aria-label="Buscar productos">

@@ -2,6 +2,22 @@ import type { Categoria, Producto } from '@/payload-types'
 import { mediaUrl, type MediaLike } from './media'
 
 export const PRODUCTS_PER_PAGE = 9
+export type ProductSort = 'defecto' | 'precio-asc' | 'precio-desc' | 'nombre-asc' | 'nombre-desc' | 'novedades'
+
+export const SORT_OPTIONS: { value: ProductSort; label: string }[] = [
+  { value: 'defecto', label: 'Orden por defecto' },
+  { value: 'novedades', label: 'Novedades' },
+  { value: 'precio-asc', label: 'Precio: menor a mayor' },
+  { value: 'precio-desc', label: 'Precio: mayor a menor' },
+  { value: 'nombre-asc', label: 'Nombre: A-Z' },
+  { value: 'nombre-desc', label: 'Nombre: Z-A' },
+]
+
+
+export type ProductLike = Pick<
+  Producto,
+  'id' | 'nombre' | 'slug' | 'precio' | 'precioOferta' | 'imagenPrincipal' | 'opciones' | 'controlStock' | 'stock'
+> & { idExterno?: number | null }
 
 export const formatPrice = (value: number): string =>
   new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(value)
@@ -20,8 +36,6 @@ type CategoryLike = Pick<Categoria, 'slug'> & { idExterno?: number | null }
 
 export const getCategoryPath = (category: CategoryLike): string =>
   category.idExterno ? `/productos/${category.slug}-c${category.idExterno}` : `/productos/categoria/${category.slug}`
-
-type ProductLike = Pick<Producto, 'slug'> & { idExterno?: number | null }
 
 export const getProductPath = (product: ProductLike): string =>
   product.idExterno ? `/productos/${product.slug}-p${product.idExterno}` : `/productos/articulo/${product.slug}`
@@ -83,7 +97,7 @@ export const productCardImage = (product: Pick<Producto, 'nombre' | 'imagenPrinc
 export const isAgotado = (product: Pick<Producto, 'controlStock' | 'stock'>): boolean =>
   Boolean(product.controlStock) && (product.stock ?? 0) <= 0
 
-export type CategoryTreeNode = Categoria & { hijos?: CategoriaTreeNode[] }
+export type CategoryTreeNode = Categoria & { hijos?: CategoryTreeNode[] }
 
 export const buildCategoryTree = (categories: Categoria[]): CategoryTreeNode[] => {
   const byParent = new Map<number | null, Categoria[]>()

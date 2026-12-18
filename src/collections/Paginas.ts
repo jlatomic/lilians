@@ -114,6 +114,16 @@ export const Paginas: CollectionConfig = {
             { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Imagen' },
             { name: 'alt', type: 'text', label: 'Texto alternativo' },
             { name: 'titulo', type: 'text', label: 'Título' },
+            {
+              name: 'fuente',
+              type: 'select',
+              defaultValue: 'sans',
+              label: 'Tipo de letra del título',
+              options: [
+                { label: 'Arial (títulos por defecto)', value: 'sans' },
+                { label: 'Georgia (serif)', value: 'serif' },
+              ],
+            },
             { name: 'contenido', type: 'richText', label: 'Texto' },
             {
               name: 'fondo',
@@ -159,7 +169,7 @@ export const Paginas: CollectionConfig = {
           fields: [
             { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Imagen' },
             { name: 'alt', type: 'text', label: 'Texto alternativo' },
-            { name: 'enlace', type: 'text', label: 'Enlace', placeholder: '/ruta  o  https://...' },
+            { name: 'enlace', type: 'text', label: 'Enlace', admin: { placeholder: '/ruta  o  https://...' } },
             { name: 'nuevaPestana', type: 'checkbox', label: 'Abrir en una pestaña nueva' },
           ],
         },

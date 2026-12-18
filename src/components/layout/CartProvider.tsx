@@ -9,6 +9,7 @@ export type CartItemInput = {
   imagen: string | null
   precio: number
   detalle: string
+  seleccion?: number[]
 }
 
 export type CartItem = CartItemInput & { cantidad: number }

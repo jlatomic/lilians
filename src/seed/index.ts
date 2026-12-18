@@ -3,9 +3,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
+import type { Config } from '@/payload-types'
 import { htmlToLexical } from './htmlToLexical'
 
-type MediaDoc = { id: number | string }
+type MediaDoc = { id: number }
+
+type PageBlocks = NonNullable<Config['collections']['paginas']['bloques']>
 
 type Block = Record<string, unknown> & { blockType: string; file?: string; html?: string }
 
@@ -30,7 +33,7 @@ type ProductSeed = {
   destacado: boolean
   orden: number
   categorias: string[]
-  opciones: { nombre: string; valores: { nombre: string; modificador: number }[] }
+  opciones: { nombre: string; valores: { nombre: string; modificador: number }[] }[]
   imagenes: { file: string; alt: string }[]
   seoTitle?: string
   seoDescription?: string
@@ -89,7 +92,8 @@ const resolveBlocks = async (payload: Payload, bloques: Block[]) => {
   for (const block of bloques) {
     switch (block.blockType) {
       case 'hero': {
-        const image = block.file ? await uploadStatic(payload, block.file, String(block.texto)) : null
+        const file = String(block.file ?? block.image ?? '')
+        const image = file ? await uploadStatic(payload, file, String(block.texto)) : null
         resolved.push({
           blockType: 'hero',
           texto: block.texto,
@@ -114,6 +118,7 @@ const resolveBlocks = async (payload: Payload, bloques: Block[]) => {
           image: image?.id ?? null,
           alt: block.alt,
           titulo: block.titulo,
+          fuente: block.fuente ?? 'sans',
           contenido: htmlToLexical(String(block.html ?? '')),
           fondo: block.fondo,
         })
@@ -212,7 +217,7 @@ export const seed = async (): Promise<void> => {
   await payload.updateGlobal({ slug: 'inicio', data: { titular: content.inicio.titular, galeria, tarjetas } })
 
   // ---------- Páginas ----------
-  const pageIds = new Map<string, number | string>()
+  const pageIds = new Map<string, number>()
   for (const page of content.paginas) {
     const doc = await payload.create({
       collection: 'paginas',
@@ -221,7 +226,7 @@ export const seed = async (): Promise<void> => {
         slug: page.slug,
         seoTitle: page.seoTitle,
         seoDescription: page.seoDescription,
-        bloques: await resolveBlocks(payload, page.bloques),
+        bloques: (await resolveBlocks(payload, page.bloques)) as PageBlocks,
         publicada: true,
       },
     })
@@ -229,7 +234,7 @@ export const seed = async (): Promise<void> => {
   }
 
   // ---------- Categorías ----------
-  const categoryIds = new Map<number, number | string>()
+  const categoryIds = new Map<number, number>()
   const sorted = [...catalog.categories].sort((a, b) => Number(Boolean(a.padre)) - Number(Boolean(b.padre)))
   for (const category of sorted) {
     const image = category.imagen ? await uploadShop(payload, category.imagen, category.nombre) : null
@@ -268,7 +273,7 @@ export const seed = async (): Promise<void> => {
         idExterno: product.idExterno,
         sku: product.sku,
         descripcion: htmlToLexical(product.descripcion ?? ''),
-        categorias: product.categorias.map((id) => categoryIds.get(Number(id))).filter(Boolean),
+        categorias: product.categorias.map((id) => categoryIds.get(Number(id))).filter((id): id is number => typeof id === 'number'),
         imagenPrincipal: images[0]?.id ?? null,
         galeria: images.slice(1).map((image, index) => ({
           image: image.id,
@@ -292,11 +297,20 @@ export const seed = async (): Promise<void> => {
   }
 
   // ---------- Menú ----------
-  const menuIds = new Map<string, number | string>()
+  const menuIds = new Map<string, number>()
   for (const item of [...content.menu].sort((a, b) => Number(Boolean(a.padre)) - Number(Boolean(b.padre)))) {
-    const data: Record<string, unknown> = {
+    const data: {
+      etiqueta: string
+      tipo: 'pagina' | 'categoria' | 'url' | 'categorias'
+      url?: string
+      orden: number
+      visible: boolean
+      nuevaPestana: boolean
+      pagina?: number | null
+      padre?: number | null
+    } = {
       etiqueta: item.etiqueta,
-      tipo: item.tipo,
+      tipo: item.tipo === 'categorias' || item.tipo === 'categoria' || item.tipo === 'url' ? item.tipo : 'pagina',
       url: item.url,
       orden: item.orden,
       visible: true,

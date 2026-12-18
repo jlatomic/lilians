@@ -16,7 +16,7 @@ const Pagina = async ({ params }: Props) => {
   const { slug } = await params
   const page = await getPageByPath(slug)
   if (!page) notFound()
-  return <PageBlocks bloques={page.bloques} />
+  return <PageBlocks bloques={page.bloques ?? []} />
 }
 
 export default Pagina

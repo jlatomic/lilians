@@ -250,6 +250,13 @@
     display: none;
   }
 
+  .cabecera-movil {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 16px 8px;
+  }
+
   .navegacion {
     display: flex;
     align-items: center;
@@ -497,11 +504,12 @@
 
   @media (max-width: 1023.95px) {
     .pie-navegacion {
-      justify-content: flex-end;
+      display: none;
     }
 
     .pie-texto {
       justify-content: flex-start;
+      padding-top: 64px;
     }
   }
 
@@ -580,6 +588,28 @@
   @media (min-width: 1024px) {
     .consentimiento-banner {
       padding: 12px 6%;
+    }
+  }
+
+  .consentimiento-banner {
+    flex-wrap: wrap;
+  }
+
+  .consentimiento-banner > div {
+    flex: 1 1 240px;
+  }
+
+  @media (max-width: 640px) {
+    .consentimiento-banner > div {
+      flex-basis: 100%;
+    }
+
+    .consentimiento-banner > div:last-child {
+      flex: 1 1 100%;
+    }
+
+    .consentimiento-banner .btn {
+      flex: 1;
     }
   }
 
@@ -769,6 +799,7 @@
     color: var(--color-boton);
     text-align: left;
     padding: 0;
+    font-family: var(--font-serif);
   }
 
   .curva-inferior {
@@ -777,4 +808,127 @@
     bottom: -1px;
     width: 100%;
     height: 56px;
+  }
+
+  /* ---------- Imagen y texto ---------- */
+  .dos-columnas {
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+  }
+
+  .dos-columnas-imagen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .dos-columnas-texto {
+    padding: 48px 0 56px;
+  }
+
+  .dos-columnas-texto h2 {
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .dos-columnas-imagen {
+      display: none;
+    }
+
+    .dos-columnas-texto {
+      margin-left: 42%;
+      padding: 96px 0;
+    }
+  }
+
+  /* ---------- Tienda ---------- */
+  .badge-oferta {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: #ff9800;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-inline {
+    position: static;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .badge-agotado {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: rgba(21, 21, 21, 0.75);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .paginacion-enlace {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--color-linea);
+    border-radius: 2px;
+    background: #ffffff;
+    color: var(--color-tinta);
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .paginacion-enlace:hover {
+    border-color: var(--color-menu);
+    color: var(--color-menu);
+  }
+
+  .paginacion-actual {
+    background: var(--color-boton);
+    border-color: var(--color-boton);
+    color: #ffffff;
+  }
+
+  .paginacion-inactivo {
+    opacity: 0.4;
+  }
+
+  .galeria-flecha {
+    position: absolute;
+    top: 40%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(254, 249, 250, 0.9);
+    color: var(--color-tinta);
+    border: 0;
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  .galeria-flecha-izq {
+    left: 20px;
+  }
+
+  .galeria-flecha-der {
+    right: 0;
   }

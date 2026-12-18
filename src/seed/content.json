@@ -107,9 +107,10 @@
         {
           "blockType": "dosColumnas",
           "image": "fondo-seccion-about.png",
-          "alt": "Revista especializada con una mantilla de Lilians",
+          "alt": "Mantilla bordada a mano presentada en revista",
           "titulo": "Sobre Nosotros",
-          "html": "<h2>Sobre Nosotros</h2>\n<p>Somos una empresa con más de 30 años de experiencia en la manufactura y venta de mantillas y velos todos bordados a mano  por artesanos en seda natural.</p>\n<p>Auténticas obras de arte para vestir en el día más señalado. Solo ofrecemos productos de máxima calidad, nada de hechos a máquina.</p>\n<p>En Lilians Artesanía encontrará solo lo mejor en velos y mantillas para novias y madrinas.</p>\n<p>Todos nuestros productos estan fabricados y bordados a mano por autenticos artesanos 100% en seda natural</p>\n<p>Disponemos de un amplio catálogo de mantillas y velos en diferentes colores y tamaños para que encuentre lo que está buscando.</p>\n<p>Si no lo encuentra, preguntenos para que podamos ayudarle.</p>\n<p>Visite los productos para ver los modelos, diseños y tamaños disponibles.</p>",
+          "fuente": "serif",
+          "html": "<p>Somos una empresa con más de 30 años de experiencia en la manufactura y venta de mantillas y velos todos bordados a mano  por artesanos en seda natural.</p>\n<p>Auténticas obras de arte para vestir en el día más señalado. Solo ofrecemos productos de máxima calidad, nada de hechos a máquina.</p>\n<p>En Lilians Artesanía encontrará solo lo mejor en velos y mantillas para novias y madrinas.</p>\n<p>Todos nuestros productos estan fabricados y bordados a mano por autenticos artesanos 100% en seda natural</p>\n<p>Disponemos de un amplio catálogo de mantillas y velos en diferentes colores y tamaños para que encuentre lo que está buscando.</p>\n<p>Si no lo encuentra, preguntenos para que podamos ayudarle.</p>\n<p>Visite los productos para ver los modelos, diseños y tamaños disponibles.</p>",
           "fondo": "#e9e3dd"
         },
         {

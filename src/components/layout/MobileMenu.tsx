@@ -5,7 +5,6 @@ import { ChevronDown, Menu, X } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import type { NavItem } from '@/lib/navigation'
-import { mediaUrl } from '@/lib/media'
 import CartIndicator from './CartIndicator'
 
 const isActive = (pathname: string, href: string) =>
