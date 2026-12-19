@@ -39,6 +39,9 @@ NPM_CACHE="${NPM_CACHE:-/var/cache/lilians-npm}"
 SEED_ADMIN_EMAIL="${SEED_ADMIN_EMAIL:-}"
 SEED_ADMIN_PASSWORD="${SEED_ADMIN_PASSWORD:-}"
 SERVER_URL="${SERVER_URL:-}"
+EXTRA_ORIGINS="${EXTRA_ORIGINS:-}"
+ENABLE_FUNNEL="${ENABLE_FUNNEL:-0}"
+FUNNEL_PORT="${FUNNEL_PORT:-8443}"
 ROOT_REDIRECT="${ROOT_REDIRECT:-1}"
 Nginx_SNIPPET="/etc/nginx/snippets/lilians-locations.conf"
 
@@ -175,6 +178,7 @@ set_env PAYLOAD_SECRET "$PAYLOAD_SECRET"
 set_env NEXT_PUBLIC_SERVER_URL "$SERVER_URL"
 set_env NEXT_PUBLIC_BASE_PATH "$BASE_PATH"
 set_env PORT "$PORT"
+if [ -n "$EXTRA_ORIGINS" ]; then set_env PAYLOAD_EXTRA_ORIGINS "$EXTRA_ORIGINS"; fi
 if [ -z "$(get_env EMAIL_AVISOS)" ]; then set_env EMAIL_AVISOS "info@lilians.es"; fi
 chown "${APP_USER}:${APP_USER}" "$ENV_FILE"
 chmod 600 "$ENV_FILE"
@@ -298,6 +302,21 @@ done
 if ! curl -fsS -o /dev/null "http://127.0.0.1:${PORT}${BASE_PATH}"; then
   journalctl -u "$SERVICE" -n 60 --no-pager >&2 || true
   die "La aplicación no responde en http://127.0.0.1:${PORT}${BASE_PATH}"
+fi
+
+# ---------- Tailscale Funnel (opcional) ----------
+if [ "$ENABLE_FUNNEL" = "1" ]; then
+  if ! command -v tailscale >/dev/null 2>&1; then
+    warn "tailscale no está instalado; se omite la configuración de Funnel."
+  else
+    log "Configurando Tailscale Funnel en el puerto ${FUNNEL_PORT} (solo la ruta ${BASE_PATH})"
+    # Ambos handlers apuntan al backend con el basePath: Tailscale quita el
+    # prefijo montado antes de reenviar, así que la ruta destino lo conserva.
+    # El handler "/" sirve la app en la raíz; /odon y /pisos NO se publican.
+    tailscale funnel --bg --https="${FUNNEL_PORT}" --yes --set-path="${BASE_PATH}" "http://127.0.0.1:${PORT}${BASE_PATH}"
+    tailscale funnel --bg --https="${FUNNEL_PORT}" --yes --set-path=/ "http://127.0.0.1:${PORT}${BASE_PATH}"
+    tailscale funnel status || true
+  fi
 fi
 
 printf '\nDespliegue preparado.\n  App:      %s\n  Interno:  http://127.0.0.1:%s%s\n  Admin:    %s/admin\n  Servicio: systemctl status %s\n' \

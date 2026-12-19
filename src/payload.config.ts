@@ -30,6 +30,11 @@ const serverOrigin = (() => {
   }
 })()
 const allowedOrigins = Array.from(new Set([serverURL, serverOrigin].filter(Boolean)))
+const extraOrigins = (process.env.PAYLOAD_EXTRA_ORIGINS || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+const corsOrigins = Array.from(new Set([...allowedOrigins, ...extraOrigins]))
 
 type EmailTransport = ReturnType<EmailAdapter>
 type EmailMessage = Parameters<EmailTransport['sendEmail']>[0]
@@ -80,8 +85,8 @@ export default buildConfig({
   sharp,
   plugins: [],
   serverURL,
-  cors: allowedOrigins,
-  csrf: allowedOrigins,
+  cors: corsOrigins,
+  csrf: corsOrigins,
   email: () => smtpTransport,
   i18n: {
     fallbackLanguage: 'es',
