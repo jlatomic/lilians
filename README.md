@@ -117,7 +117,7 @@ sudo -u lilians git -C /var/www/lilians log --oneline -3
 
 > Las credenciales del administrador no se guardan en el repositorio ni en este README. Se crean con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` durante la primera instalación y se pueden cambiar desde el panel (`/lilians/admin`).
 
-`deploy/setup.sh` deja todo preparado y es idempotente: instala Node.js 24 aparte en `/opt/lilians-node` (el Node del sistema puede ser la versión 20), crea el usuario `lilians`, clona el repositorio en `/var/www/lilians`, crea el rol y la base de datos en PostgreSQL, genera `.env`, ejecuta migraciones, seed inicial, build, instala systemd, incluye las locations de nginx en el server HTTPS existente y recarga nginx. No toca `/odon` ni `/pisos`.
+`deploy/setup.sh` deja todo preparado y es idempotente: instala Node.js 24 aparte en `/opt/lilians-node` (el Node del sistema puede ser la versión 20), crea el usuario `lilians`, clona el repositorio en `/var/www/lilians`, crea el rol y la base de datos en PostgreSQL, genera `.env`, ejecuta migraciones, seed inicial, build, instala systemd, incluye las locations de nginx en el server HTTPS existente y recarga nginx. Con `ENABLE_FUNNEL=1` configura además Tailscale Funnel en `FUNNEL_PORT` (8443) publicando solo `/` y `/lilians`. No toca `/odon` ni `/pisos`.
 
 ### Primera instalación / actualización completa
 
