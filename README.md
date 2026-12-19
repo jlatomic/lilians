@@ -87,10 +87,10 @@ Estos son los datos concretos de la instalación actual (actualizado en diciembr
 | Elemento | Valor |
 |---|---|
 | Servidor | Ubuntu 24.04, IP `192.168.0.200` (usuario de mantenimiento `picaderos`) |
-| URL pública (Internet) | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net:8443/lilians |
-| Panel público | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net:8443/lilians/admin |
-| URL privada Tailscale (443) | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net/lilians |
-| Publicación a Internet | Tailscale Funnel en el puerto 8443, solo rutas `/` y `/lilians` |
+| URL pública (Internet) | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net/lilians |
+| Panel público | https://picaderos-akoya-p5206-f-c015.tailf47365.ts.net/lilians/admin |
+| Otras apps públicas | `/odon/`, `/pisos`, `/jls-page` en el mismo dominio |
+| Publicación a Internet | Tailscale Funnel en el puerto 443 -> nginx local (todas las aplicaciones) |
 | Repositorio de trabajo | `/home/picaderos/projects/lilians` |
 | Aplicación desplegada | `/var/www/lilians` |
 | Imágenes subidas | `/var/www/lilians/media` |
@@ -104,7 +104,7 @@ Estos son los datos concretos de la instalación actual (actualizado en diciembr
 | Copias de nginx | `/var/backups/lilians-nginx/` |
 | Copias de la app | `/var/backups/lilians/` |
 
-Otras rutas que conviven en el mismo servidor y **no se modifican**: `/odon/` (WordPress) y `/pisos/` (room-rental). `/` redirige a `/lilians`. Las fuentes se sirven además en `/fonts/` porque `fonts.css` usa rutas absolutas. Esas otras aplicaciones siguen siendo privadas (solo accesibles por LAN/Tailscale); Funnel publica únicamente esta aplicación.
+Otras rutas que conviven en el mismo servidor: `/odon/` (WordPress), `/pisos` (room-rental) y `/jls-page` (JLS Page). `/` redirige a `/lilians`. Las fuentes se sirven además en `/fonts/` porque `fonts.css` usa rutas absolutas. Tailscale Funnel publica en Internet todo el nginx, es decir, todas estas aplicaciones.
 
 Comandos útiles de mantenimiento:
 
@@ -117,22 +117,21 @@ sudo -u lilians git -C /var/www/lilians log --oneline -3
 
 > Las credenciales del administrador no se guardan en el repositorio ni en este README. Se crean con `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` durante la primera instalación y se pueden cambiar desde el panel (`/lilians/admin`).
 
-`deploy/setup.sh` deja todo preparado y es idempotente: instala Node.js 24 aparte en `/opt/lilians-node` (el Node del sistema puede ser la versión 20), crea el usuario `lilians`, clona el repositorio en `/var/www/lilians`, crea el rol y la base de datos en PostgreSQL, genera `.env`, ejecuta migraciones, seed inicial, build, instala systemd, incluye las locations de nginx en el server HTTPS existente y recarga nginx. Con `ENABLE_FUNNEL=1` configura además Tailscale Funnel en `FUNNEL_PORT` (8443) publicando solo `/` y `/lilians`. No toca `/odon` ni `/pisos`.
+`deploy/setup.sh` deja todo preparado y es idempotente: instala Node.js 24 aparte en `/opt/lilians-node` (el Node del sistema puede ser la versión 20), crea el usuario `lilians`, clona el repositorio en `/var/www/lilians`, crea el rol y la base de datos en PostgreSQL, genera `.env`, ejecuta migraciones, seed inicial, build, instala systemd, incluye las locations de nginx en el server HTTPS existente y recarga nginx. Con `ENABLE_FUNNEL=1` configura además Tailscale Funnel en `FUNNEL_PORT` (443) apuntando a nginx local, publicando todas las aplicaciones. No modifica las locations de `/odon` ni `/pisos`.
 
 ### Primera instalación / actualización completa
 
 ```bash
-sudo SERVER_URL="https://<equipo>.<tailnet>.ts.net:8443/lilians" \
-     EXTRA_ORIGINS="https://<equipo>.<tailnet>.ts.net" \
-     ENABLE_FUNNEL=1 FUNNEL_PORT=8443 \
+sudo SERVER_URL="https://<equipo>.<tailnet>.ts.net/lilians" \
+     ENABLE_FUNNEL=1 FUNNEL_PORT=443 \
      SEED_ADMIN_EMAIL="admin@lilians.es" \
      SEED_ADMIN_PASSWORD="UnaClaveLarga!" \
      bash deploy/setup.sh
 ```
 
 - `SERVER_URL` debe ser la URL pública **con** `/lilians` y sin barra final. Si se omite, se detecta el nombre de Tailscale.
-- `ENABLE_FUNNEL=1` configura Tailscale Funnel en `FUNNEL_PORT` (8443) para publicar solo `/` y `/lilians`.
-- `EXTRA_ORIGINS` añade orígenes permitidos para CORS/CSRF de Payload (la URL privada sin puerto, 443, para poder usar el panel también desde Tailscale).
+- `ENABLE_FUNNEL=1` configura Tailscale Funnel en `FUNNEL_PORT` (443) apuntando a nginx local, con lo que se publican todas las aplicaciones del servidor.
+- `EXTRA_ORIGINS` añade orígenes permitidos para CORS/CSRF de Payload si se accede por URLs adicionales (opcional).
 - `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` solo se usan la primera vez; el seed no borra contenido si ya hay páginas.
 - Si no se indican, no se crea el administrador inicial (se puede crear después en `/admin`).
 
@@ -141,9 +140,9 @@ Valores que escribe en `/var/www/lilians/.env`:
 - `DATABASE_URL`: usuario/clave/base del rol `lilians` (se genera si no se pasa `DB_PASS`).
 - `DB_PUSH=false`: el esquema se gestiona con `npm run migrate`.
 - `PAYLOAD_SECRET`: `openssl rand -hex 24` si no existe.
-- `NEXT_PUBLIC_SERVER_URL`: URL pública con `/lilians` (incluye `:8443` cuando se publica con Funnel).
+- `NEXT_PUBLIC_SERVER_URL`: URL pública con `/lilians`.
 - `NEXT_PUBLIC_BASE_PATH=/lilians`: prefijo de la app (lo usan Next.js y los enlaces/fetch/medios).
-- `PAYLOAD_EXTRA_ORIGINS`: orígenes adicionales para CORS/CSRF (por ejemplo, `https://<equipo>.<tailnet>.ts.net`).
+- `PAYLOAD_EXTRA_ORIGINS`: orígenes adicionales para CORS/CSRF (opcional; vacío en la configuración actual).
 - `PORT=3001` y `SMTP_*` / `EMAIL_AVISOS` para los avisos.
 
 ### Actualizar una instalación ya desplegada
@@ -170,26 +169,29 @@ sudo bash deploy/setup.sh          # o bien: bash /var/www/lilians/deploy/deploy
 
 ### Publicación en Internet con Tailscale Funnel
 
-Tailscale Funnel publica la aplicación en Internet sin que el visitante necesite Tailscale. La configuración actual usa el **puerto 8443** y solo dos handlers:
+Tailscale Funnel publica en Internet todo el nginx del servidor, es decir, todas las aplicaciones web, sin que el visitante necesite Tailscale. La configuración actual usa el **puerto 443** y un único handler que reenvía a nginx local por HTTPS:
 
 ```bash
-sudo tailscale funnel --bg --https=8443 --yes --set-path=/lilians http://127.0.0.1:3001/lilians
-sudo tailscale funnel --bg --https=8443 --yes --set-path=/ http://127.0.0.1:3001/lilians
+sudo tailscale funnel --bg --https=443 --yes https+insecure://127.0.0.1:443
 sudo tailscale funnel status
 ```
 
-- URL pública: `https://<equipo>.<tailnet>.ts.net:8443/lilians`
-- `/` en el puerto 8443 redirige/sirve la aplicación; `/lilians/...` sirve todas sus rutas, assets, API y admin.
-- `tailscale funnel` quita el prefijo montado antes de reenviar, por eso el destino incluye `/lilians`.
-- `/odon` y `/pisos` en el puerto 8443 devuelven 404: no se publican a Internet.
-- Para desactivar la publicación pública: `sudo tailscale funnel --https=8443 off`.
-- La URL privada de Tailscale por el puerto 443 sigue funcionando (nginx con el certificado de `/etc/ssl/tailscale/`), y `/odon` y `/pisos` siguen disponibles solo dentro de la tailnet.
-- Funnel solo admite los puertos 443, 8443 y 10000, y la publicación es por puerto completo. Si se usara 443 se publicarían también `/odon`, `/pisos` y el resto de rutas del nginx compartido.
-- El certificado TLS de la URL pública lo gestiona Tailscale en su borde; no hay que instalar ningún fichero para Funnel. Los ficheros de `/etc/ssl/tailscale/` son los del nginx privado del puerto 443.
+URLs públicas en el dominio `https://<equipo>.<tailnet>.ts.net`:
+
+- `/lilians` y `/lilians/...` → Lilian's Artesanía (incluye `/lilians/api` y `/lilians/admin`).
+- `/odon/` → WordPress.
+- `/pisos` y `/pisos/...` → room-rental.
+- `/jls-page` y `/jls-page/...` → JLS Page.
+- `/` redirige a `/lilians` (aplicación por defecto).
+
+- Tailscale termina TLS en su borde y reenvía a nginx local (`https+insecure://127.0.0.1:443`); nginx reparte por rutas entre las aplicaciones.
+- Para desactivar la publicación pública: `sudo tailscale funnel --https=443 off`.
+- El certificado TLS del borde público lo gestiona Tailscale; no hay que instalar ningún fichero para Funnel. Los ficheros de `/etc/ssl/tailscale/` son los del nginx local del puerto 443.
+- Al publicar todo el host, quedan accesibles desde Internet los paneles de administración de todas las aplicaciones (`/odon/wp-admin`, `/pisos`, `/lilians/admin`, etc.): conviene proteger sus accesos con contraseñas fuertes.
 
 ### Certificados TLS de Tailscale y reparto de tráfico en nginx
 
-El dominio público actual es `picaderos-akoya-p5206-f-c015.tailf47365.ts.net` y el TLS lo termina nginx con el certificado emitido por Tailscale:
+El dominio público actual es `picaderos-akoya-p5206-f-c015.tailf47365.ts.net`. Con Funnel en el puerto 443, Tailscale termina TLS en su borde y reenvía a nginx local por HTTPS; el listener local del 443 de nginx usa además el certificado emitido por Tailscale que está en `/etc/ssl/tailscale/`:
 
 - Certificado: `/etc/ssl/tailscale/picaderos-akoya-p5206-f-c015.tailf47365.ts.net.crt`
 - Clave privada: `/etc/ssl/tailscale/picaderos-akoya-p5206-f-c015.tailf47365.ts.net.key` (permisos `600`, solo root)
@@ -204,7 +206,7 @@ El fichero de nginx que reparte el tráfico entre todas las aplicaciones es:
 
 Dentro de ese fichero:
 
-- El `server` de `443 ssl http2` es el que atiende el dominio de Tailscale y usa los certificados de `/etc/ssl/tailscale/`.
+- El `server` de `443 ssl http2` es el que atiende el dominio de Tailscale, recibe el proxy de Funnel y usa los certificados de `/etc/ssl/tailscale/`.
 - `include /etc/nginx/snippets/room-rental-locations.conf;` → `/pisos` a `127.0.0.1:3005`.
 - `include /etc/nginx/snippets/lilians-locations.conf;` → `/lilians` a `127.0.0.1:3001` y estáticos de esta app.
 - `location /odon/` → WordPress con PHP-FPM.

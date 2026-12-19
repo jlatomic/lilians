@@ -15,6 +15,7 @@
 #     NEXT_PUBLIC_BASE_PATH=/lilians, DB_PUSH=false).
 #   - Ejecuta npm ci, migraciones, seed (solo si la BD está vacía) y build.
 #   - Instala y arranca el servicio systemd.
+#   - Con ENABLE_FUNNEL=1 publica todo nginx en Internet con Tailscale Funnel.
 #   - Instala las locations de nginx en /etc/nginx/snippets, las incluye en el
 #     server HTTPS existente (el de Tailscale) y hace que "/" redirija a /lilians.
 set -euo pipefail
@@ -41,7 +42,8 @@ SEED_ADMIN_PASSWORD="${SEED_ADMIN_PASSWORD:-}"
 SERVER_URL="${SERVER_URL:-}"
 EXTRA_ORIGINS="${EXTRA_ORIGINS:-}"
 ENABLE_FUNNEL="${ENABLE_FUNNEL:-0}"
-FUNNEL_PORT="${FUNNEL_PORT:-8443}"
+FUNNEL_PORT="${FUNNEL_PORT:-443}"
+FUNNEL_TARGET="${FUNNEL_TARGET:-https+insecure://127.0.0.1:443}"
 ROOT_REDIRECT="${ROOT_REDIRECT:-1}"
 Nginx_SNIPPET="/etc/nginx/snippets/lilians-locations.conf"
 
@@ -178,7 +180,7 @@ set_env PAYLOAD_SECRET "$PAYLOAD_SECRET"
 set_env NEXT_PUBLIC_SERVER_URL "$SERVER_URL"
 set_env NEXT_PUBLIC_BASE_PATH "$BASE_PATH"
 set_env PORT "$PORT"
-if [ -n "$EXTRA_ORIGINS" ]; then set_env PAYLOAD_EXTRA_ORIGINS "$EXTRA_ORIGINS"; fi
+set_env PAYLOAD_EXTRA_ORIGINS "$EXTRA_ORIGINS"
 if [ -z "$(get_env EMAIL_AVISOS)" ]; then set_env EMAIL_AVISOS "info@lilians.es"; fi
 chown "${APP_USER}:${APP_USER}" "$ENV_FILE"
 chmod 600 "$ENV_FILE"
@@ -309,12 +311,11 @@ if [ "$ENABLE_FUNNEL" = "1" ]; then
   if ! command -v tailscale >/dev/null 2>&1; then
     warn "tailscale no está instalado; se omite la configuración de Funnel."
   else
-    log "Configurando Tailscale Funnel en el puerto ${FUNNEL_PORT} (solo la ruta ${BASE_PATH})"
-    # Ambos handlers apuntan al backend con el basePath: Tailscale quita el
-    # prefijo montado antes de reenviar, así que la ruta destino lo conserva.
-    # El handler "/" sirve la app en la raíz; /odon y /pisos NO se publican.
-    tailscale funnel --bg --https="${FUNNEL_PORT}" --yes --set-path="${BASE_PATH}" "http://127.0.0.1:${PORT}${BASE_PATH}"
-    tailscale funnel --bg --https="${FUNNEL_PORT}" --yes --set-path=/ "http://127.0.0.1:${PORT}${BASE_PATH}"
+    log "Configurando Tailscale Funnel en el puerto ${FUNNEL_PORT} -> nginx local (todas las aplicaciones)"
+    # Funnel termina TLS en el borde de Tailscale y reenvía a nginx por HTTPS
+    # (certificado de Tailscale; https+insecure acepta el certificado local).
+    # nginx reparte las rutas: /lilians, /odon, /pisos, /jls-page, etc.
+    tailscale funnel --bg --https="${FUNNEL_PORT}" --yes "${FUNNEL_TARGET}"
     tailscale funnel status || true
   fi
 fi
