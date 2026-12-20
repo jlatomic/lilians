@@ -109,7 +109,7 @@ const CheckoutView = () => {
 
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Datos del pedido" className="grid gap-10 md:grid-cols-[1fr_320px]">
-      <div className="grid gap-x-6 sm:grid-cols-2">
+      <div className="order-2 grid gap-x-6 sm:grid-cols-2 md:order-1">
         {field('nombre', 'Nombre', true)}
         {field('email', 'e-Mail', true)}
         {field('telefono', 'Teléfono')}
@@ -133,7 +133,7 @@ const CheckoutView = () => {
         )}
       </div>
 
-      <aside className="self-start border border-linea bg-white p-5">
+      <aside className="order-1 self-start border border-linea bg-white p-5 md:order-2">
         <h2 className="text-xl text-tinta">Su pedido</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {items.map((item) => (
@@ -153,6 +153,9 @@ const CheckoutView = () => {
         <button type="submit" className="btn btn-oscuro mt-4 w-full" disabled={status === 'sending'}>
           {status === 'sending' ? 'Enviando…' : 'Solicitar pedido'}
         </button>
+        <Link href="/productos/carrito" className="mt-2 block text-center text-sm underline">
+          Volver a la cesta
+        </Link>
       </aside>
     </form>
   )

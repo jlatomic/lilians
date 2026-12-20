@@ -52,6 +52,15 @@ const readStorage = (): CartItem[] => {
   }
 }
 
+/** Guarda el carrito en cuanto cambia, sin esperar al efecto posterior al render. */
+const persist = (items: CartItem[]) => {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+  } catch {
+    // almacenamiento no disponible: el carrito vive solo en memoria
+  }
+}
+
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>([])
   const [loaded, setLoaded] = useState(false)
@@ -63,38 +72,44 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!loaded) return
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
-    } catch {
-      // almacenamiento no disponible: el carrito vive solo en memoria
-    }
+    persist(items)
   }, [items, loaded])
 
   const add = useCallback((item: CartItemInput, cantidad = 1) => {
     setItems((current) => {
       const existing = current.find((entry) => sameItem(entry, item.productoId, item.detalle))
-      if (existing) {
-        return current.map((entry) =>
+      const next = existing
+        ? current.map((entry) =>
           sameItem(entry, item.productoId, item.detalle) ? { ...entry, cantidad: entry.cantidad + cantidad } : entry,
-        )
-      }
-      return [...current, { ...item, cantidad }]
+          )
+        : [...current, { ...item, cantidad }]
+      persist(next)
+      return next
     })
   }, [])
 
   const setQuantity = useCallback((productoId: number, detalle: string, cantidad: number) => {
-    setItems((current) =>
-      cantidad <= 0
+    setItems((current) => {
+      const next = cantidad <= 0
         ? current.filter((entry) => !sameItem(entry, productoId, detalle))
-        : current.map((entry) => (sameItem(entry, productoId, detalle) ? { ...entry, cantidad } : entry)),
-    )
+        : current.map((entry) => (sameItem(entry, productoId, detalle) ? { ...entry, cantidad } : entry))
+      persist(next)
+      return next
+    })
   }, [])
 
   const remove = useCallback((productoId: number, detalle: string) => {
-    setItems((current) => current.filter((entry) => !sameItem(entry, productoId, detalle)))
+    setItems((current) => {
+      const next = current.filter((entry) => !sameItem(entry, productoId, detalle))
+      persist(next)
+      return next
+    })
   }, [])
 
-  const clear = useCallback(() => setItems([]), [])
+  const clear = useCallback(() => {
+    setItems([])
+    persist([])
+  }, [])
 
   const value = useMemo<CartContextValue>(
     () => ({
